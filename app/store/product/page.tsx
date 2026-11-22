@@ -31,7 +31,7 @@ export default function ProductPage() {
           <div>
             <div className="rounded-3xl border border-black/5 bg-white shadow-sm overflow-hidden"><img src={A32} alt="" className="w-full h-[440px] object-cover" /></div>
             <div className="mt-4 flex gap-4">
-              <img src={A32} alt="" className="w-24 h-24 rounded-2xl object-cover border-2 border-[#0B3B36] cursor-pointer" />
+              <img src={A32} alt="" className="w-24 h-24 rounded-2xl object-cover border-2 border-[#4CAF7D] cursor-pointer" />
               <img src={A33} alt="" className="w-24 h-24 rounded-2xl object-cover border border-black/10 cursor-pointer opacity-80 hover:opacity-100" />
             </div>
           </div>
@@ -47,15 +47,15 @@ export default function ProductPage() {
             </div>
             <p className="mt-5 text-[14.5px] leading-8 text-neutral-600">يتميز كرسي ميريل بخطوطه المنحنية الأنيقة وآلية قابلة للتعديل توفر راحة فائقة للاستخدام الطبي والتعليمي الطويل. صُمم خصيصاً لدعم العمود الفقري وتوفير جلسة صحية تقلل من الإجهاد البدني، مع قماش طبي مضاد للبكتيريا سهل التنظيف.</p>
             <div className="mt-6 flex items-center gap-3">
-              <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center gap-2 hover:bg-[#6cb899] transition"><Icon name="bag" className="w-4.5 h-4.5" />أضف إلى السلة</button>
               <div className="h-12 rounded-xl border border-black/10 inline-flex items-center">
                 <button className="w-11 h-full text-lg font-bold text-[#0B3B36]">−</button>
                 <span className="w-8 text-center font-bold text-[#0B3B36]">1</span>
                 <button className="w-11 h-full text-lg font-bold text-[#0B3B36]">+</button>
               </div>
+              <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center gap-2 hover:bg-[#6cb899] transition"><Icon name="bag" className="w-4.5 h-4.5" />أضف إلى السلة</button>
               <button className="w-12 h-12 rounded-xl border border-black/10 inline-flex items-center justify-center text-neutral-400 hover:text-red-500 transition"><Icon name="heart" className="w-5 h-5" /></button>
             </div>
-            <ul className="mt-8 space-y-4 text-[14px] text-neutral-700">
+            <ul className="mt-8 space-y-4 text-[14px] text-neutral-700 rounded-2xl bg-[#F5FAF7] p-5">
               <li className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name="zap" className="w-5 h-5" /></span>شحن مجاني خلال 3-5 أيام عمل</li>
               <li className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name="wrench" className="w-5 h-5" /></span>تجميع سهل بدون الحاجة لأدوات خاصة</li>
               <li className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name="shieldCheck" className="w-5 h-5" /></span>تجربة منزلية مجانية لمدة 30 يومًا</li>
