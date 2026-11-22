@@ -1,5 +1,6 @@
 import Link from "next/link";
 import HeaderActions from "@/components/HeaderActions";
+import HeaderSearch from "@/components/HeaderSearch";
 
 const NAV = [
   { href: "/", label: "الرئيسية", active: true },
@@ -35,14 +36,7 @@ export default function Header() {
           ))}
         </nav>
         <div className="flex-1" />
-        <div className="hidden md:block relative w-[240px]">
-          <input
-            type="search"
-            placeholder="ابحث عن خدمة أو منتج..."
-            className="w-full h-10 rounded-xl bg-neutral-100 px-4 pl-10 text-[13px] outline-none placeholder:text-neutral-400"
-          />
-          <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></svg>
-        </div>
+        <HeaderSearch />
         <HeaderActions />
         <Link href="/" className="shrink-0">
           <img src="/logo-dark.png" alt="Sanad Group" className="h-8 lg:h-10" />
