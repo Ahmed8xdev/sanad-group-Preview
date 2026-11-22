@@ -1,5 +1,8 @@
+"use client";
+import { useState } from "react";
 import AdminShell from "@/components/AdminShell";
 import { Icon } from "@/components/Icon";
+import { toast } from "@/components/Toaster";
 import ExportBtn from "@/components/ExportBtn";
 
 const KPIS = [
@@ -16,20 +19,52 @@ const CITIES = [
   { n: "أسيوط", v: "٣.٨ك", h: 80 },
   { n: "طنطا", v: "٢.٥ك", h: 70 },
 ];
-const EXPORT_TXNS = [["الشركة","المنتج","المبلغ","الحالة","التاريخ"],
-["أكمل جروب","جهاز استشعار ضغط","٥٬٤٠٠ ج.م","مكتمل","٢٠٢٣/١١/١٥"],
-["ميدكير","طقم أسنان","٢٬٨٠٠ ج.م","قيد المعالجة","٢٠٢٣/١١/١٤"],
-["الأمل","سماعة طبية","١٬٢٠٠ ج.م","مكتمل","٢٠٢٣/١١/١٣"]];
-const CATS = [
-  { name: "الأجهزة الطبية المتخصصة", icon: "medkit", sales: "٨٤٠,٠٠٠ ج.م", orders: "١,٢٤٠ طلب", rating: "٤.٨/٥", status: "أداء مرتفع" },
-  { name: "الأدوية والمكملات", icon: "medkit", sales: "٤٢٥,٠٠٠ ج.م", orders: "٣,٨٥٠ طلب", rating: "٤.٥/٥", status: "أداء مستقر" },
+const MORE_CITIES = [
+  { n: "الزقازيق", v: "٢.١ك", h: 64 },
+  { n: "بورسعيد", v: "١.٨ك", h: 58 },
+  { n: "سوهاج", v: "١.٤ك", h: 50 },
+  { n: "المنيا", v: "١.١ك", h: 42 },
+];
+const EXPORT_TXNS = [["الشركة", "المنتج", "المبلغ", "الحالة", "التاريخ"],
+["أكمل جروب", "جهاز استشعار ضغط", "٥٬٤٠٠ ج.م", "مكتمل", "٢٠٢٣/١١/١٥"],
+["ميدكير", "طقم أسنان", "٢٬٨٠٠ ج.م", "قيد المعالجة", "٢٠٢٣/١١/١٤"],
+["الأمل", "سماعة طبية", "١٬٢٠٠ ج.م", "مكتمل", "٢٠٢٣/١١/١٣"]];
+type Cat = { name: string; icon: string; sales: string; orders: string; rating: string; status: string; growth: string };
+const CATS: Cat[] = [
+  { name: "الأجهزة الطبية المتخصصة", icon: "medkit", sales: "٨٤٠,٠٠٠ ج.م", orders: "١,٢٤٠ طلب", rating: "٤.٨/٥", status: "أداء مرتفع", growth: "+١٨٪ هذا الشهر" },
+  { name: "الأدوية والمكملات", icon: "medkit", sales: "٤٢٥,٠٠٠ ج.م", orders: "٣,٨٥٠ طلب", rating: "٤.٥/٥", status: "أداء مستقر", growth: "+٦٪ هذا الشهر" },
+  { name: "المستلزمات الاستهلاكية", icon: "bag", sales: "٢٦٠,٠٠٠ ج.م", orders: "٢,١٠٠ طلب", rating: "٤.٦/٥", status: "أداء مستقر", growth: "+٩٪ هذا الشهر" },
+  { name: "الأجهزة المعملية", icon: "medkit", sales: "١٨٥,٠٠٠ ج.م", orders: "٤٦٠ طلب", rating: "٤.٧/٥", status: "أداء مرتفع", growth: "+٢٢٪ هذا الشهر" },
+  { name: "الأثاث الطبي", icon: "bag", sales: "٩٨,٠٠٠ ج.م", orders: "٢١٠ طلب", rating: "٤.٣/٥", status: "أداء مستقر", growth: "+٣٪ هذا الشهر" },
 ];
 
 export default function AdminReports() {
+  const [q, setQ] = useState("");
+  const [search, setSearch] = useState("");
+  const [detail, setDetail] = useState<Cat | null>(null);
+  const [geoAll, setGeoAll] = useState(false);
+
+  const cats = CATS.filter((c) => q.trim() === "" || c.name.includes(q.trim()));
+  const cities = geoAll ? [...CITIES, ...MORE_CITIES] : CITIES;
+
+  const downloadCat = (c: Cat) => {
+    const csv = "﻿" + [["الفئة", "إجمالي المبيعات", "عدد الطلبات", "متوسط التقييم", "الحالة"].join(","), [c.name, c.sales, c.orders, c.rating, c.status].join(",")].join("\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "sanad-category.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("تم تنزيل الملف");
+  };
+
   return (
     <AdminShell active="/admin/reports">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="relative"><input className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." /><Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" /></div>
+        <div className="relative">
+          <input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && search.trim()) toast("البحث في التحليلات غير متاح في النسخة التجريبية"); }} className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." />
+          <Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" />
+        </div>
         <div className="flex items-center gap-3">
           <ExportBtn label="تصدير PDF" icon="file" method="print" dark />
           <ExportBtn label="تصدير Excel" icon="file" method="csv" rows={EXPORT_TXNS} filename="sanad-admin-report.csv" dark />
@@ -71,12 +106,15 @@ export default function AdminReports() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-black/5 bg-white shadow-sm p-6">
-        <div className="flex items-center justify-between"><a className="text-[12.5px] font-semibold text-[#0B3B36] hover:underline cursor-pointer">عرض التقرير الجغرافي المفصل</a><div className="text-right"><h3 className="font-extrabold text-[#0B3B36] text-[16px]">نمو المستخدمين حسب المدينة</h3><p className="text-[12px] text-neutral-500">المناطق الأكثر نشاطًا في المنصة</p></div></div>
+        <div className="flex items-center justify-between">
+          <button onClick={() => setGeoAll((v) => !v)} className="text-[12.5px] font-semibold text-[#0B3B36] hover:underline">{geoAll ? "عرض مختصر" : "عرض التقرير الجغرافي المفصل"}</button>
+          <div className="text-right"><h3 className="font-extrabold text-[#0B3B36] text-[16px]">نمو المستخدمين حسب المدينة</h3><p className="text-[12px] text-neutral-500">المناطق الأكثر نشاطًا في المنصة</p></div>
+        </div>
         <div className="mt-6 flex items-end justify-around gap-4 h-52">
-          {CITIES.map((c) => (
+          {cities.map((c) => (
             <div key={c.n} className="flex flex-col items-center gap-2 flex-1">
               <span className="text-[12px] font-bold text-[#0B3B36]">{c.v}</span>
-              <div className={`w-full max-w-16 rounded-t-xl ${c.hot ? "bg-[#0B3B36]" : "bg-[#D9EDDF]"}`} style={{ height: c.h }} />
+              <div className={`w-full max-w-16 rounded-t-xl ${"hot" in c && c.hot ? "bg-[#0B3B36]" : "bg-[#D9EDDF]"}`} style={{ height: c.h }} />
               <span className="text-[12px] text-neutral-500">{c.n}</span>
             </div>
           ))}
@@ -84,17 +122,41 @@ export default function AdminReports() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-black/5 bg-white shadow-sm p-6">
-        <div className="flex items-center justify-between"><input className="h-10 w-56 rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" placeholder="فلترة الفئات..." /><h3 className="font-extrabold text-[#0B3B36] text-[16px]">أداء الفئات الرئيسية</h3></div>
+        <div className="flex items-center justify-between">
+          <input value={q} onChange={(e) => setQ(e.target.value)} className="h-10 w-56 rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" placeholder="فلترة الفئات..." />
+          <h3 className="font-extrabold text-[#0B3B36] text-[16px]">أداء الفئات الرئيسية</h3>
+        </div>
         <div className="mt-4 overflow-x-auto"><table className="w-full text-[13.5px] min-w-[720px]">
           <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-3 rounded-r-xl text-right font-semibold">الفئة</th><th className="p-3 text-right font-semibold">إجمالي المبيعات</th><th className="p-3 text-right font-semibold">عدد الطلبات</th><th className="p-3 text-right font-semibold">متوسط التقييم</th><th className="p-3 text-right font-semibold">الحالة العامة</th><th className="p-3 rounded-l-xl text-right font-semibold">الإجراءات</th></tr></thead>
-          <tbody>{CATS.map((c) => (
+          <tbody>{cats.map((c) => (
             <tr key={c.name} className="border-t border-black/5">
               <td className="p-3"><span className="flex items-center gap-2.5 font-bold text-[#0B3B36]"><span className="w-9 h-9 rounded-lg bg-[#F5FAF7] inline-flex items-center justify-center"><Icon name={c.icon} className="w-4.5 h-4.5" /></span>{c.name}</span></td>
               <td className="p-3 font-bold text-[#0B3B36]">{c.sales}</td><td className="p-3 text-neutral-600">{c.orders}</td><td className="p-3 text-neutral-600">{c.rating}</td>
               <td className="p-3"><span className="rounded-full bg-[#D9EDDF] text-[#0B3B36] text-[12px] font-bold px-3 py-1">{c.status}</span></td>
-              <td className="p-3"><span className="flex gap-2"><Icon name="chart" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /><Icon name="download" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /></span></td>
-            </tr>))}</tbody></table></div>
+              <td className="p-3"><span className="flex gap-2">
+                <button onClick={() => setDetail(c)} aria-label="عرض التفاصيل"><Icon name="chart" className="w-4.5 h-4.5 text-neutral-400 hover:text-[#0B3B36]" /></button>
+                <button onClick={() => downloadCat(c)} aria-label="تنزيل"><Icon name="download" className="w-4.5 h-4.5 text-neutral-400 hover:text-[#0B3B36]" /></button>
+              </span></td>
+            </tr>))}
+            {cats.length === 0 && <tr><td colSpan={6} className="p-8 text-center text-neutral-400">لا توجد فئات مطابقة</td></tr>}
+          </tbody></table></div>
       </div>
+
+      {detail && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setDetail(null)}>
+          <div className="bg-white rounded-2xl p-6 w-full max-w-md text-right" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between"><button onClick={() => setDetail(null)} aria-label="إغلاق"><Icon name="x" className="w-5 h-5 text-neutral-400" /></button><h3 className="font-extrabold text-[#0B3B36] text-[17px]">{detail.name}</h3></div>
+            <dl className="mt-4 space-y-3 text-[13.5px]">
+              <div className="flex justify-between"><dt className="text-neutral-500">إجمالي المبيعات</dt><dd className="font-bold text-[#0B3B36]">{detail.sales}</dd></div>
+              <div className="flex justify-between border-t border-black/5 pt-3"><dt className="text-neutral-500">عدد الطلبات</dt><dd className="font-bold text-[#0B3B36]">{detail.orders}</dd></div>
+              <div className="flex justify-between border-t border-black/5 pt-3"><dt className="text-neutral-500">متوسط التقييم</dt><dd className="font-bold text-[#0B3B36]" dir="ltr">{detail.rating}</dd></div>
+              <div className="flex justify-between border-t border-black/5 pt-3"><dt className="text-neutral-500">النمو</dt><dd className="font-bold text-[#3D9B6E]">{detail.growth}</dd></div>
+              <div className="flex justify-between border-t border-black/5 pt-3"><dt className="text-neutral-500">الحالة العامة</dt><dd className="font-bold text-[#0B3B36]">{detail.status}</dd></div>
+            </dl>
+            <button onClick={() => { downloadCat(detail); }} className="mt-5 w-full rounded-xl bg-[#0B3B36] text-white font-bold py-3 text-[14px]">تنزيل تقرير الفئة</button>
+          </div>
+        </div>
+      )}
     </AdminShell>
   );
 }
