@@ -23,9 +23,9 @@ export default function CheckoutPage() {
         <div className="fixed top-24 left-4 z-40 rounded-xl bg-[#0B3B36] text-white text-[13px] font-semibold px-5 py-3.5 shadow-lg flex items-center gap-2">
           <Icon name="check" className="w-4 h-4 text-[#7FC8A9]" />تم تطبيق الخصم بنجاح! لقد وفرت 100.5 ج.م عبر الكارت الطبي.
         </div>
-        <h1 className="text-[30px] font-extrabold text-[#0B3B36]">إتمام الطلب</h1>
+        <h1 className="text-center text-[30px] font-extrabold text-[#0B3B36]">إتمام الطلب</h1>
         {/* stepper */}
-        <div className="mt-6 flex items-center gap-3 text-[13px]">
+        <div className="mt-6 flex items-center justify-center gap-3 text-[13px]">
           <span className="inline-flex items-center gap-2 font-bold text-[#7FC8A9]"><span className="w-7 h-7 rounded-full bg-[#7FC8A9] text-white inline-flex items-center justify-center"><Icon name="check" className="w-3.5 h-3.5" /></span>مراجعة السلة</span>
           <span className="w-10 h-px bg-black/15" />
           <span className="inline-flex items-center gap-2 font-bold text-[#0B3B36]"><span className="w-7 h-7 rounded-full bg-[#0B3B36] text-white inline-flex items-center justify-center">2</span>بيانات المريض</span>
@@ -42,8 +42,8 @@ export default function CheckoutPage() {
                 <label className="block"><span className="text-[13px] font-semibold text-[#0B3B36]">رقم الهاتف</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="01XXXXXXXXX" dir="ltr" /></label>
                 <label className="block"><span className="text-[13px] font-semibold text-[#0B3B36]">البريد الإلكتروني</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="example@mail.com" dir="ltr" /></label>
                 <label className="block"><span className="text-[13px] font-semibold text-[#0B3B36]">كود الكارت الطبي <span className="text-neutral-400 font-normal">(اختياري)</span></span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="MD-12345" dir="ltr" /></label>
-                <label className="block sm:col-span-2"><span className="text-[13px] font-semibold text-[#0B3B36]">العنوان بالتفصيل</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="الشارع، رقم المبنى، الدور، الشقة" /></label>
-                <label className="block sm:col-span-2"><span className="text-[13px] font-semibold text-[#0B3B36]">ملاحظات طبية</span><textarea className="mt-1.5 w-full h-24 rounded-xl border border-black/10 p-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="أي ملاحظات ينبغي أن يعرفها الطبيب..." /></label>
+                <label className="block sm:col-span-2"><span className="text-[13px] font-semibold text-[#0B3B36]">العنوان بالتفصيل</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="الشارع، رقم المبنى، الشقة" /></label>
+                <label className="block sm:col-span-2"><span className="text-[13px] font-semibold text-[#0B3B36]">ملاحظات طبية</span><textarea className="mt-1.5 w-full h-24 rounded-xl border border-black/10 p-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="أي حالات صحية سابقة أو حساسية" /></label>
               </div>
             </section>
 
@@ -51,28 +51,16 @@ export default function CheckoutPage() {
               <h2 className="font-extrabold text-[#0B3B36] text-[17px] flex items-center gap-2"><Icon name="card" className="w-5 h-5" />طريقة الدفع</h2>
               <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3">
                 {PAY.map((m) => (
-                  <button key={m.id} onClick={() => setPay(m.id)} className={`rounded-xl border-2 p-4 flex flex-col items-center gap-2 transition ${pay === m.id ? "border-[#0B3B36] bg-[#D9EDDF]/50" : "border-black/10 hover:border-black/25"}`}>
+                  <button key={m.id} onClick={() => setPay(m.id)} className={`relative rounded-xl border-2 p-4 pt-5 flex flex-col items-center gap-2 transition ${pay === m.id ? "border-[#4CAF7D]" : "border-black/10 hover:border-black/25"}`}>
+                    <span className={`absolute top-2.5 left-2.5 w-4 h-4 rounded-full border-2 ${pay === m.id ? "border-[#4CAF7D] bg-[#4CAF7D] ring-2 ring-white ring-inset" : "border-black/25"}`}>{pay === m.id && <span className="absolute inset-1 rounded-full bg-white" />}</span>
                     <Icon name={m.icon} className={`w-6 h-6 ${pay === m.id ? "text-[#0B3B36]" : "text-neutral-400"}`} />
                     <span className={`text-[13px] font-bold ${pay === m.id ? "text-[#0B3B36]" : "text-neutral-500"}`} dir={m.id === "apple" ? "ltr" : "rtl"}>{m.label}</span>
                   </button>
                 ))}
               </div>
-              {pay === "card" && (
-                <div className="mt-5 grid sm:grid-cols-2 gap-4">
-                  <label className="block sm:col-span-2"><span className="text-[13px] font-semibold text-[#0B3B36]">رقم البطاقة</span>
-                    <div className="mt-1.5 relative"><input className="w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="0000 0000 0000 0000" dir="ltr" />
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 flex gap-1"><img src={A21} alt="" className="h-5 rounded" /><img src={A22} alt="" className="h-5 rounded" /></span></div></label>
-                  <label className="block"><span className="text-[13px] font-semibold text-[#0B3B36]">تاريخ الانتهاء</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="MM/YY" dir="ltr" /></label>
-                  <label className="block"><span className="text-[13px] font-semibold text-[#0B3B36]">CVV</span><input className="mt-1.5 w-full h-12 rounded-xl border border-black/10 px-4 text-sm outline-none focus:border-[#7FC8A9]" placeholder="123" dir="ltr" /></label>
-                </div>
-              )}
-            </section>
-
-            <section className="rounded-2xl border border-black/5 bg-white shadow-sm p-6">
-              <h2 className="font-extrabold text-[#0B3B36] text-[17px] flex items-center gap-2"><Icon name="percent" className="w-5 h-5" />كود خصم</h2>
-              <div className="mt-4 flex gap-2">
-                <input className="flex-1 h-11 rounded-xl border border-black/10 px-4 text-sm outline-none" placeholder="أدخل كود الخصم" />
-                <button className="h-11 px-5 rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold">تطبيق</button>
+                            <div className="mt-4 flex items-center gap-2 rounded-xl border border-black/10 px-4 py-2.5">
+                <span className="flex items-center gap-2 flex-1 text-[13px] text-neutral-500"><Icon name="tag" className="w-4 h-4 text-[#4CAF7D]" />هل لديك كود خصم؟</span>
+                <button className="h-9 px-5 rounded-lg bg-[#0B3B36] text-white text-[13px] font-bold">تطبيق</button>
               </div>
             </section>
           </div>
