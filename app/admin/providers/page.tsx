@@ -44,11 +44,23 @@ export default function AdminProviders() {
     setProviders((prev) => prev.map((x) => (x.name === p.name ? { ...x, verified: !x.verified } : x)));
     toast(p.verified ? "تم إلغاء توثيق المورد" : "تم توثيق المورد");
   };
+  const [add, setAdd] = useState(false);
+  const [form, setForm] = useState({ name: "", cat: "أجهزة طبية" });
+  const saveAdd = () => {
+    if (!form.name.trim()) return;
+    const parts = form.name.trim().split(/\s+/);
+    const init = (parts[0]?.[0] ?? "م") + "." + (parts[1]?.[0] ?? "س");
+    setProviders((prev) => [{ init, name: form.name, joined: "٢٠٢٤/٠٥/١٥", cat: form.cat, catTone: "bg-blue-50 text-blue-600", products: "٠ منتج", revenue: "٠ ج.م", verified: false }, ...prev]);
+    setAdd(false);
+    setTab("الكل");
+    setPage(0);
+    toast("تمت إضافة المورد قيد المراجعة");
+  };
 
   return (
     <AdminShell active="/admin/providers">
       <div className="flex items-start justify-between gap-4">
-        <button onClick={() => toast("إضافة الموردين غير متاحة في النسخة التجريبية")} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة مورد جديد</button>
+        <button onClick={() => { setForm({ name: "", cat: "أجهزة طبية" }); setAdd(true); }} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة مورد جديد</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة الموردين</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إدارة بائعي المنتجات الطبية والمستلزمات ومتابعة توثيقهم.</p></div>
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
@@ -99,6 +111,16 @@ export default function AdminProviders() {
         ))}
       </div>
 
+      {add && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAdd(false)}>
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between"><button onClick={() => setAdd(false)} aria-label="إغلاق" className="text-neutral-400 hover:text-[#0B3B36]"><Icon name="x" className="w-5 h-5" /></button><h3 className="text-[18px] font-extrabold text-[#0B3B36]">إضافة مورد جديد</h3></div>
+            <label className="block mt-4 text-[12.5px] text-neutral-500">اسم المورد<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">التصنيف<select value={form.cat} onChange={(e) => setForm({ ...form, cat: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-3 text-sm outline-none"><option>أجهزة طبية</option><option>مستلزمات عامة</option><option>أدوية</option><option>أجهزة الأشعة</option></select></label>
+            <div className="mt-5 flex gap-3"><button onClick={saveAdd} className="flex-1 h-11 rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold">إضافة المورد</button><button onClick={() => setAdd(false)} className="h-11 px-5 rounded-xl border border-black/10 text-[13.5px] font-bold text-[#0B3B36]">إلغاء</button></div>
+          </div>
+        </div>
+      )}
       {view && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setView(null)}>
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>

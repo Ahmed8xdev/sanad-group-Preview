@@ -5,11 +5,11 @@ import Link from "next/link";
 
 const NAV = [
   { href: "/account", icon: "grid", label: "لوحة التحكم" },
-  { href: "/account", icon: "user", label: "الملف الشخصي" },
+  { href: "/account/profile", icon: "user", label: "الملف الشخصي" },
   { href: "/courses/catalog", icon: "grad", label: "دوراتي التعليمية" },
   { href: "/store", icon: "bag", label: "طلبات المتجر" },
   { href: "/medical-card", icon: "card", label: "البطاقة الطبية" },
-  { href: "/account", icon: "settings", label: "الإعدادات" },
+  { href: "/account/settings", icon: "settings", label: "الإعدادات" },
 ];
 
 export default function UserShell({ active, children }: { active: string; children: React.ReactNode }) {

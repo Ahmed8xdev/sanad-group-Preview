@@ -6,10 +6,10 @@ import Link from "next/link";
 const NAV = [
   { href: "/org", icon: "grid", label: "الرئيسية" },
   { href: "/org/events", icon: "calcheck", label: "إدارة فعاليات يوم الخير" },
-  { href: "/org/events", icon: "users", label: "قائمة المتطوعين" },
-  { href: "/org/events", icon: "bookmed", label: "قائمة المرضى" },
+  { href: "/org/volunteers", icon: "users", label: "قائمة المتطوعين" },
+  { href: "/org/patients", icon: "bookmed", label: "قائمة المرضى" },
   { href: "/org/reports", icon: "chart", label: "التقارير والإحصائيات" },
-  { href: "/org", icon: "settings", label: "إعدادات النظام" },
+  { href: "/org/settings", icon: "settings", label: "إعدادات النظام" },
 ];
 
 export default function OrgShell({ active, children }: { active: string; children: React.ReactNode }) {

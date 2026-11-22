@@ -5,17 +5,17 @@ import { Icon } from "@/components/Icon";
 import { toast } from "@/components/Toaster";
 import { A68, A69, A71, A72 } from "@/lib/assets";
 
-type R = { name: string; id: string; img: string; cat: string; catTone: string; price: string; stock: string; dot: string; seller: string };
+type R = { name: string; id: string; img: string; cat: string; catTone: string; price: string; priceNum: number; stock: string; level: string; dot: string; seller: string };
 const SEED: R[] = [
-  { name: "سماعة طبية ديجيتال", id: "SN-88291", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٤٥٠ ج.م", stock: "متوفر (٢٤)", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
-  { name: "طقم أدوات فحص الأسنان", id: "SN-44120", img: A71, cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "١,٢٠٠ ج.م", stock: "منخفض (٥)", dot: "bg-[#F5B301]", seller: "ميديكال إيجيبت" },
-  { name: "كمامات طبية فاخرة", id: "SN-88102", img: A69, cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "٨٥ ج.م", stock: "متوفر (١٥٠+)", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
-  { name: "أنابيب اختبار مخبرات", id: "SN-33004", img: A72, cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٣٢٠ ج.م", stock: "نفذ (٠)", dot: "bg-red-500", seller: "ميديكال إيجيبت" },
-  { name: "جهاز قياس ضغط رقمي", id: "SN-77410", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٨٩٠ ج.م", stock: "متوفر (٤٠)", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
-  { name: "قفازات فحص طبية", id: "SN-55230", img: A69, cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "١٢٠ ج.م", stock: "متوفر (٣٠٠+)", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
-  { name: "مرآة فحص أسنان مزدوجة", id: "SN-66881", img: A71, cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "٢٤٠ ج.م", stock: "منخفض (٧)", dot: "bg-[#F5B301]", seller: "شركة النيل" },
-  { name: "حاضنة عينات معملية", id: "SN-90215", img: A72, cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٢,١٠٠ ج.م", stock: "متوفر (١٢)", dot: "bg-[#7FC8A9]", seller: "ميديكال إيجيبت" },
-  { name: "مقياس أكسجين نبضي", id: "SN-31002", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٣٥٠ ج.م", stock: "نفذ (٠)", dot: "bg-red-500", seller: "سند جروب" },
+  { name: "سماعة طبية ديجيتال", id: "SN-88291", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٤٥٠ ج.م", priceNum: 450, stock: "متوفر (٢٤)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
+  { name: "طقم أدوات فحص الأسنان", id: "SN-44120", img: A71, cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "١,٢٠٠ ج.م", priceNum: 1200, stock: "منخفض (٥)", level: "منخفض", dot: "bg-[#F5B301]", seller: "ميديكال إيجيبت" },
+  { name: "كمامات طبية فاخرة", id: "SN-88102", img: A69, cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "٨٥ ج.م", priceNum: 85, stock: "متوفر (١٥٠+)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
+  { name: "أنابيب اختبار مخبرات", id: "SN-33004", img: A72, cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٣٢٠ ج.م", priceNum: 320, stock: "نفذ (٠)", level: "نفذ", dot: "bg-red-500", seller: "ميديكال إيجيبت" },
+  { name: "جهاز قياس ضغط رقمي", id: "SN-77410", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٨٩٠ ج.م", priceNum: 890, stock: "متوفر (٤٠)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
+  { name: "قفازات فحص طبية", id: "SN-55230", img: A69, cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "١٢٠ ج.م", priceNum: 120, stock: "متوفر (٣٠٠+)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
+  { name: "مرآة فحص أسنان مزدوجة", id: "SN-66881", img: A71, cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "٢٤٠ ج.م", priceNum: 240, stock: "منخفض (٧)", level: "منخفض", dot: "bg-[#F5B301]", seller: "شركة النيل" },
+  { name: "حاضنة عينات معملية", id: "SN-90215", img: A72, cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٢,١٠٠ ج.م", priceNum: 2100, stock: "متوفر (١٢)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: "ميديكال إيجيبت" },
+  { name: "مقياس أكسجين نبضي", id: "SN-31002", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٣٥٠ ج.م", priceNum: 350, stock: "نفذ (٠)", level: "نفذ", dot: "bg-red-500", seller: "سند جروب" },
 ];
 const KPIS = [
   { icon: "box", label: "إجمالي المنتجات", value: "١٤٨" },
@@ -37,12 +37,27 @@ export default function OrgStore() {
   const [edit, setEdit] = useState<R | null>(null);
   const [del, setDel] = useState<R | null>(null);
   const [form, setForm] = useState({ name: "", price: "", stock: "" });
+  const [add, setAdd] = useState(false);
+  const [addForm, setAddForm] = useState({ name: "", price: "", stock: "", cat: "أجهزة طبية", seller: "سند جروب" });
+  const [adv, setAdv] = useState(false);
+  const [level, setLevel] = useState("الكل");
+  const [sort, setSort] = useState("بدون ترتيب");
 
   const filtered = rows.filter((r) =>
     (cat === "الكل" || r.cat === cat) &&
     (seller === "كل البائعين" || r.seller === seller) &&
+    (level === "الكل" || r.level === level) &&
     (q.trim() === "" || r.name.includes(q.trim()) || r.id.includes(q.trim()))
-  );
+  ).sort((a, b) => sort === "السعر: من الأقل" ? a.priceNum - b.priceNum : sort === "السعر: من الأعلى" ? b.priceNum - a.priceNum : 0);
+
+  const saveAdd = () => {
+    if (!addForm.name.trim()) return;
+    const catTones: Record<string, string> = { "أجهزة طبية": "bg-blue-50 text-blue-600", "طب الأسنان": "bg-purple-50 text-purple-600", "مستهلكات": "bg-[#D9EDDF] text-[#0B3B36]", "مخبرات": "bg-amber-50 text-amber-600" };
+    setRows((prev) => [{ name: addForm.name, id: "SN-" + String(90000 + prev.length * 7), img: A68, cat: addForm.cat, catTone: catTones[addForm.cat] ?? catTones["أجهزة طبية"], price: addForm.price || "٠ ج.م", priceNum: parseInt((addForm.price || "0").replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d))).replace(/[^0-9]/g, "")) || 0, stock: addForm.stock || "متوفر (١)", level: "متوفر", dot: "bg-[#7FC8A9]", seller: addForm.seller }, ...prev]);
+    setAdd(false);
+    setPage(0);
+    toast("تمت إضافة المنتج");
+  };
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const cur = Math.min(page, pages - 1);
   const shown = filtered.slice(cur * PER_PAGE, cur * PER_PAGE + PER_PAGE);
@@ -62,15 +77,22 @@ export default function OrgStore() {
   return (
     <OrgShell active="إدارة المتجر">
       <div className="flex items-start justify-between gap-4">
-        <button onClick={() => toast("إضافة المنتجات غير متاحة في النسخة التجريبية")} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة منتج جديد</button>
+        <button onClick={() => { setAddForm({ name: "", price: "", stock: "", cat: "أجهزة طبية", seller: "سند جروب" }); setAdd(true); }} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة منتج جديد</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة المتجر والمنتجات</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إدارة كافة المنتجات الطبية والمستلزمات في سوق سند</p></div>
       </div>
       <div className="mt-6 rounded-2xl border border-black/5 bg-white shadow-sm p-4 grid sm:grid-cols-[1fr_170px_170px_auto] gap-3 items-end">
         <label className="block"><span className="text-[12px] text-neutral-500">البحث عن منتج</span><div className="relative mt-1"><input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} className="h-11 w-full rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="اسم المنتج أو الباركود..." /><Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" /></div></label>
         <label className="block"><span className="text-[12px] text-neutral-500">التصنيف</span><select value={cat} onChange={(e) => { setCat(e.target.value); setPage(0); }} className="mt-1 h-11 w-full rounded-xl border border-black/10 px-3 text-sm bg-white">{CATS.map((c) => <option key={c}>{c}</option>)}</select></label>
         <label className="block"><span className="text-[12px] text-neutral-500">البائع</span><select value={seller} onChange={(e) => { setSeller(e.target.value); setPage(0); }} className="mt-1 h-11 w-full rounded-xl border border-black/10 px-3 text-sm bg-white">{SELLERS.map((s) => <option key={s}>{s}</option>)}</select></label>
-        <button onClick={() => toast("الفلاتر المتقدمة غير متاحة في النسخة التجريبية")} className="h-11 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />فلاتر متقدمة</button>
+        <button onClick={() => setAdv((v) => !v)} className={`h-11 px-4 rounded-xl border text-[13px] font-bold inline-flex items-center gap-1.5 ${adv || level !== "الكل" || sort !== "بدون ترتيب" ? "border-[#0B3B36] bg-[#0B3B36] text-white" : "border-black/10 text-[#0B3B36]"}`}><Icon name="filter" className="w-4 h-4" />فلاتر متقدمة</button>
       </div>
+      {adv && (
+        <div className="mt-3 rounded-2xl border border-black/5 bg-white shadow-sm p-4 grid sm:grid-cols-[170px_190px_auto] gap-3 items-end">
+          <label className="block"><span className="text-[12px] text-neutral-500">حالة المخزون</span><select value={level} onChange={(e) => { setLevel(e.target.value); setPage(0); }} className="mt-1 h-11 w-full rounded-xl border border-black/10 px-3 text-sm bg-white"><option>الكل</option><option>متوفر</option><option>منخفض</option><option>نفذ</option></select></label>
+          <label className="block"><span className="text-[12px] text-neutral-500">الترتيب</span><select value={sort} onChange={(e) => setSort(e.target.value)} className="mt-1 h-11 w-full rounded-xl border border-black/10 px-3 text-sm bg-white"><option>بدون ترتيب</option><option>السعر: من الأقل</option><option>السعر: من الأعلى</option></select></label>
+          <button onClick={() => { setLevel("الكل"); setSort("بدون ترتيب"); setPage(0); }} className="h-11 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-neutral-500 hover:text-red-500">إعادة ضبط</button>
+        </div>
+      )}
       <div className="mt-6 rounded-2xl border border-black/5 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto"><table className="w-full text-[13.5px] min-w-[900px]">
           <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 text-right font-semibold">صورة المنتج</th><th className="p-4 text-right font-semibold">اسم المنتج</th><th className="p-4 text-right font-semibold">التصنيف</th><th className="p-4 text-right font-semibold">السعر</th><th className="p-4 text-right font-semibold">المخزون</th><th className="p-4 text-right font-semibold">البائع</th><th className="p-4 text-right font-semibold">الإجراءات</th></tr></thead>
@@ -106,6 +128,19 @@ export default function OrgStore() {
         ))}
       </div>
 
+      {add && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAdd(false)}>
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between"><button onClick={() => setAdd(false)} aria-label="إغلاق" className="text-neutral-400 hover:text-[#0B3B36]"><Icon name="x" className="w-5 h-5" /></button><h3 className="text-[18px] font-extrabold text-[#0B3B36]">إضافة منتج جديد</h3></div>
+            <label className="block mt-4 text-[12.5px] text-neutral-500">اسم المنتج<input value={addForm.name} onChange={(e) => setAddForm({ ...addForm, name: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">السعر<input value={addForm.price} onChange={(e) => setAddForm({ ...addForm, price: e.target.value })} placeholder="٥٠٠ ج.م" className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">المخزون<input value={addForm.stock} onChange={(e) => setAddForm({ ...addForm, stock: e.target.value })} placeholder="متوفر (١٠)" className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">التصنيف<select value={addForm.cat} onChange={(e) => setAddForm({ ...addForm, cat: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-3 text-sm outline-none">{CATS.filter((c) => c !== "الكل").map((c) => <option key={c}>{c}</option>)}</select></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">البائع<select value={addForm.seller} onChange={(e) => setAddForm({ ...addForm, seller: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-3 text-sm outline-none">{SELLERS.filter((s) => s !== "كل البائعين").map((s) => <option key={s}>{s}</option>)}</select></label>
+            <div className="mt-5 flex gap-3"><button onClick={saveAdd} className="flex-1 h-11 rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold">إضافة المنتج</button><button onClick={() => setAdd(false)} className="h-11 px-5 rounded-xl border border-black/10 text-[13.5px] font-bold text-[#0B3B36]">إلغاء</button></div>
+          </div>
+        </div>
+      )}
       {edit && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setEdit(null)}>
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>

@@ -51,11 +51,20 @@ export default function AdminEvents() {
     setDel(null);
     toast("تم حذف الفعالية");
   };
+  const [add, setAdd] = useState(false);
+  const saveAdd = () => {
+    if (!form.title.trim()) return;
+    setEvents((prev) => [{ icon: "tag", title: form.title, desc: "فعالية خيرية جديدة", loc: form.loc || "يحدد لاحقاً", date: form.date || "يحدد لاحقاً", time: "١٠:٠٠ ص - ٠٢:٠٠ م", count: "٠", pct: 0, status: "قيد التحضير", tone: "bg-amber-50 text-amber-600", bar: "bg-[#0B3B36]" }, ...prev]);
+    setAdd(false);
+    setTab("الكل");
+    setPage(0);
+    toast("تمت إضافة الفعالية");
+  };
 
   return (
     <AdminShell active="/admin/events">
       <div className="flex items-start justify-between gap-4">
-        <button onClick={() => toast("إنشاء الفعاليات غير متاح في النسخة التجريبية")} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إنشاء فعالية جديدة</button>
+        <button onClick={() => { setForm({ title: "", loc: "", date: "" }); setAdd(true); }} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إنشاء فعالية جديدة</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة فعاليات يوم الخير</h1><p className="mt-1 text-neutral-500 text-[13.5px]">تنظيم ومتابعة القوافل الطبية والفعاليات الخيرية المستمرة.</p></div>
       </div>
       <div className="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
@@ -133,6 +142,17 @@ export default function AdminEvents() {
               <p className="flex justify-between"><span className={`rounded-full text-[12px] font-bold px-3 py-1 ${view.tone}`}>{view.status}</span><span className="text-neutral-500">الحالة</span></p>
             </div>
             <div className="mt-4"><div className="w-full h-2 rounded-full bg-black/5 overflow-hidden"><div className={`h-full rounded-full ${view.bar}`} style={{ width: `${view.pct}%` }} /></div><p className="mt-1 text-[11.5px] text-neutral-400">نسبة اكتمال التسجيل {view.pct}٪</p></div>
+          </div>
+        </div>
+      )}
+      {add && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAdd(false)}>
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-[18px] font-extrabold text-[#0B3B36]">إنشاء فعالية جديدة</h3>
+            <label className="block mt-4 text-[12.5px] text-neutral-500">عنوان الفعالية<input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">الموقع<input value={form.loc} onChange={(e) => setForm({ ...form, loc: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">التاريخ<input value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <div className="mt-5 flex gap-3"><button onClick={saveAdd} className="flex-1 h-11 rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold">إنشاء الفعالية</button><button onClick={() => setAdd(false)} className="h-11 px-5 rounded-xl border border-black/10 text-[13.5px] font-bold text-[#0B3B36]">إلغاء</button></div>
           </div>
         </div>
       )}

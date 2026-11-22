@@ -27,14 +27,32 @@ const VOLUNTEERS = [
 ];
 
 export default function OrgEvents() {
+  const [events, setEvents] = useState(EVENTS);
   const [q, setQ] = useState("");
   const [view, setView] = useState<Ev | null>(null);
-  const filtered = EVENTS.filter((e) => q.trim() === "" || e.name.includes(q.trim()) || e.loc.includes(q.trim()));
+  const [add, setAdd] = useState(false);
+  const [form, setForm] = useState({ name: "", loc: "", date: "" });
+  const [msgOpen, setMsgOpen] = useState(false);
+  const [msg, setMsg] = useState({ title: "", body: "" });
+  const [sent, setSent] = useState(false);
+  const filtered = events.filter((e) => q.trim() === "" || e.name.includes(q.trim()) || e.loc.includes(q.trim()));
+
+  const saveAdd = () => {
+    if (!form.name.trim()) return;
+    setEvents((prev) => [{ icon: "medkit", name: form.name, date: form.date || "يحدد لاحقاً", loc: form.loc || "يحدد لاحقاً", count: "٠", status: "قادم", tone: "bg-neutral-100 text-neutral-500" }, ...prev]);
+    setAdd(false);
+    setForm({ name: "", loc: "", date: "" });
+    toast("تمت إضافة الفعالية");
+  };
+  const sendMsg = () => {
+    if (!msg.body.trim()) return;
+    setSent(true);
+  };
 
   return (
     <OrgShell active="إدارة فعاليات يوم الخير">
       <div className="flex items-start justify-between gap-4">
-        <button onClick={() => toast("إنشاء الفعاليات غير متاح في النسخة التجريبية")} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة فعالية جديدة</button>
+        <button onClick={() => { setForm({ name: "", loc: "", date: "" }); setAdd(true); }} className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة فعالية جديدة</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة فعاليات يوم الخير</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إدارة وتنظيم القوافل الطبية والمبادرات الخيرية</p></div>
       </div>
       <div className="mt-6 grid sm:grid-cols-3 gap-5">
@@ -84,7 +102,7 @@ export default function OrgEvents() {
         </section>
         <section>
           <div className="flex items-center justify-between">
-            <button onClick={() => toast("المراسلة الجماعية غير متاحة في النسخة التجريبية")} className="rounded-xl border border-black/10 text-[12.5px] font-bold text-[#0B3B36] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="mail" className="w-4 h-4" />مراسلة الكل</button>
+            <button onClick={() => { setMsg({ title: "", body: "" }); setSent(false); setMsgOpen(true); }} className="rounded-xl border border-black/10 text-[12.5px] font-bold text-[#0B3B36] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="mail" className="w-4 h-4" />مراسلة الكل</button>
             <h3 className="font-extrabold text-[#0B3B36] text-[16px]">المتطوعون المشاركون</h3>
           </div>
           <div className="mt-4 space-y-3">
@@ -99,6 +117,39 @@ export default function OrgEvents() {
         </section>
       </div>
 
+      {add && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setAdd(false)}>
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between"><button onClick={() => setAdd(false)} aria-label="إغلاق" className="text-neutral-400 hover:text-[#0B3B36]"><Icon name="x" className="w-5 h-5" /></button><h3 className="text-[18px] font-extrabold text-[#0B3B36]">إضافة فعالية جديدة</h3></div>
+            <label className="block mt-4 text-[12.5px] text-neutral-500">اسم الفعالية<input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">الموقع<input value={form.loc} onChange={(e) => setForm({ ...form, loc: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <label className="block mt-3 text-[12.5px] text-neutral-500">التاريخ<input value={form.date} onChange={(e) => setForm({ ...form, date: e.target.value })} placeholder="مثال: ١٠ مايو ٢٠٢٤" className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+            <button onClick={saveAdd} className="mt-5 w-full rounded-xl bg-[#0B3B36] text-white font-bold py-3 text-[14px]">إضافة الفعالية</button>
+          </div>
+        </div>
+      )}
+      {msgOpen && (
+        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setMsgOpen(false)}>
+          <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between"><button onClick={() => setMsgOpen(false)} aria-label="إغلاق" className="text-neutral-400 hover:text-[#0B3B36]"><Icon name="x" className="w-5 h-5" /></button><h3 className="text-[18px] font-extrabold text-[#0B3B36]">مراسلة جميع المشاركين</h3></div>
+            {!sent ? (
+              <>
+                <p className="mt-2 text-[12.5px] text-neutral-500">ستصل الرسالة إلى المتطوعين والمرضى المسجلين في الفعالية الحالية (٤٣١ مشاركاً).</p>
+                <label className="block mt-4 text-[12.5px] text-neutral-500">عنوان الرسالة<input value={msg.title} onChange={(e) => setMsg({ ...msg, title: e.target.value })} className="mt-1 h-11 w-full rounded-xl bg-[#F5FAF7] px-4 text-sm outline-none" /></label>
+                <label className="block mt-3 text-[12.5px] text-neutral-500">نص الرسالة<textarea value={msg.body} onChange={(e) => setMsg({ ...msg, body: e.target.value })} rows={4} className="mt-1 w-full rounded-xl bg-[#F5FAF7] p-4 text-sm outline-none resize-none" /></label>
+                <button onClick={sendMsg} className="mt-4 w-full rounded-xl bg-[#0B3B36] text-white font-bold py-3 text-[14px]">إرسال الرسالة</button>
+              </>
+            ) : (
+              <div className="mt-6 text-center pb-2">
+                <span className="w-14 h-14 rounded-full bg-[#D9EDDF] inline-flex items-center justify-center text-[#0B3B36]"><Icon name="badge" className="w-7 h-7" /></span>
+                <h4 className="mt-3 font-extrabold text-[#0B3B36] text-[16px]">تم إرسال الرسالة بنجاح</h4>
+                <p className="mt-1 text-[12.5px] text-neutral-500">وصلت الرسالة إلى ٤٣١ مشاركاً (تأكيد تجريبي، لا يتم إرسال فعلي).</p>
+                <button onClick={() => setMsgOpen(false)} className="mt-4 w-full rounded-xl border border-black/10 font-bold py-3 text-[14px] text-[#0B3B36]">تم</button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
       {view && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4" onClick={() => setView(null)}>
           <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 text-right" onClick={(e) => e.stopPropagation()}>
