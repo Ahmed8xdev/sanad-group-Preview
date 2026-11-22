@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 44" width="150" height="44">
+  <g>
+    <path d="M22 5 C14 5 8 11 8 18 C8 27 22 35 22 35 C22 35 36 27 36 18 C36 11 30 5 22 5 Z" fill="none" stroke="#0B3B36" stroke-width="2.5"/>
+    <path d="M22 13 V29 M22 17 L16 12 M22 17 L28 12 M22 23 L15 17 M22 23 L29 17" stroke="#0B3B36" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <text x="46" y="21" font-family="Alexandria, Arial, sans-serif" font-weight="800" font-size="16" fill="#0B3B36" letter-spacing="1.5">SANAD</text>
+    <text x="46" y="36" font-family="Alexandria, Arial, sans-serif" font-weight="500" font-size="10" fill="#0B3B36" letter-spacing="4">GROUP</text>
+  </g>
+</svg>

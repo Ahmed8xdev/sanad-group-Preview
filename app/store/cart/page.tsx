@@ -1,0 +1,93 @@
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Icon } from "@/components/Icon";
+import Link from "next/link";
+import { A10, A11, A12, A23, A24 } from "@/lib/assets";
+
+const ITEMS = [
+  { img: A23, title: "منظار قياس نظر", variant: "لون بيج غامق", price: "$149.99" },
+  { img: A24, title: "شامبر نظارة", variant: "أخضر فاتح", price: "$149.99" },
+  { img: A10, title: "جهاز ضغط إلكتروني ذكي", variant: "أبيض", price: "$120.00" },
+];
+const ALSO = [
+  { img: A10, cat: "مستلزمات طبية", reviews: "(92)", title: "جهاز ضغط إلكتروني ذكي", price: "$120.00" },
+  { img: A11, cat: "أدوات تعليمية", reviews: "(45)", title: "مجهر تعليمي رقمي HD", price: "$450.00" },
+  { img: A12, cat: "مستلزمات طبية", reviews: "(128)", title: "سماعة طبية احترافية Pro-X", price: "$189.00" },
+];
+
+export default function CartPage() {
+  return (
+    <>
+      <Header />
+      <main className="mx-auto max-w-[1320px] px-4 lg:px-8 py-12">
+        <h1 className="text-[30px] font-extrabold text-[#0B3B36]">سلة التسوق</h1>
+        <p className="mt-1 text-neutral-500 text-[14px]">لديك 3 عنصر في سلتك</p>
+        <div className="mt-8 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
+          <div className="space-y-4">
+            {ITEMS.map((it) => (
+              <div key={it.title} className="rounded-2xl border border-black/5 bg-white shadow-sm p-4 flex items-center gap-4">
+                <img src={it.img} alt="" className="w-24 h-24 rounded-xl object-cover" />
+                <div className="flex-1">
+                  <h3 className="font-bold text-[#0B3B36]">{it.title}</h3>
+                  <p className="text-[12.5px] text-neutral-500 mt-0.5">{it.variant}</p>
+                  <div className="mt-3 flex items-center gap-4">
+                    <div className="h-9 rounded-lg border border-black/10 inline-flex items-center">
+                      <button className="w-9 h-full font-bold text-[#0B3B36]">−</button>
+                      <span className="w-7 text-center font-bold text-[#0B3B36] text-sm">1</span>
+                      <button className="w-9 h-full font-bold text-[#0B3B36]">+</button>
+                    </div>
+                    <button className="text-[12.5px] text-red-500 inline-flex items-center gap-1 hover:underline"><Icon name="heart" className="w-3.5 h-3.5" />إزالة</button>
+                  </div>
+                </div>
+                <span className="font-extrabold text-[#0B3B36] text-[17px]" dir="ltr">{it.price}</span>
+              </div>
+            ))}
+            <div className="rounded-2xl bg-[#D9EDDF] p-4 flex items-center gap-3 text-[13.5px] font-semibold text-[#0B3B36]">
+              <Icon name="percent" className="w-5 h-5" />احصل على خصم 10٪ إضافي لبطاقات البنك الفيدرالي
+            </div>
+          </div>
+          <aside className="rounded-2xl border border-black/5 bg-white shadow-sm p-6">
+            <h2 className="font-extrabold text-[#0B3B36] text-[17px]">ملخص الطلب</h2>
+            <div className="mt-4 flex gap-2">
+              <input className="flex-1 h-11 rounded-xl border border-black/10 px-4 text-sm outline-none" placeholder="أدخل الرمز هنا" />
+              <button className="h-11 px-5 rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold">تطبيق</button>
+            </div>
+            <dl className="mt-5 space-y-3 text-[14px]">
+              <div className="flex justify-between"><dt className="text-neutral-500">المجموع الفرعي</dt><dd className="font-bold text-[#0B3B36]" dir="ltr">$299.98</dd></div>
+              <div className="flex justify-between"><dt className="text-neutral-500">الشحن</dt><dd className="font-bold text-[#7FC8A9]">مجاني</dd></div>
+              <div className="flex justify-between"><dt className="text-neutral-500">الخصم</dt><dd className="font-bold text-red-500" dir="ltr">-$11.90</dd></div>
+              <div className="border-t border-black/5 pt-3 flex justify-between"><dt className="font-extrabold text-[#0B3B36]">الإجمالي</dt><dd className="font-extrabold text-[#0B3B36] text-[18px]" dir="ltr">$288.08</dd></div>
+            </dl>
+            <p className="mt-3 text-[12.5px] text-neutral-500 flex items-center gap-1.5"><Icon name="zap" className="w-4 h-4 text-[#7FC8A9]" />موعد التوصيل المتوقع 1 فبراير ٢٠٢٣</p>
+            <Link href="/store/checkout" className="mt-5 block text-center rounded-xl bg-[#0B3B36] text-white font-bold py-3.5 hover:bg-[#0d4a43] transition">متابعة الدفع ←</Link>
+            <Link href="/store" className="mt-3 block text-center text-[13px] text-neutral-500 hover:text-[#0B3B36]">مواصلة التسوق</Link>
+          </aside>
+        </div>
+
+        <section className="mt-16">
+          <h2 className="text-[24px] font-extrabold text-[#0B3B36]">أستكشف أيضاً</h2>
+          <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {ALSO.map((p) => (
+              <article key={p.title} className="rounded-3xl border border-black/5 bg-white shadow-sm overflow-hidden">
+                <div className="relative">
+                  <img src={p.img} alt="" className="w-full h-48 object-cover" />
+                  <span className="absolute top-3 left-3 w-9 h-9 rounded-full bg-white shadow inline-flex items-center justify-center text-neutral-400 cursor-pointer"><Icon name="heart" className="w-4.5 h-4.5" /></span>
+                  <span className="absolute top-3 right-3 rounded-lg bg-[#0B3B36]/90 text-white text-[11px] font-bold px-2.5 py-1">{p.cat}</span>
+                </div>
+                <div className="p-5">
+                  <div className="flex items-center gap-1.5 text-[12px] text-neutral-400 justify-end"><span>{p.reviews}</span><span className="text-[#F5B301] tracking-tighter">★★★★★</span></div>
+                  <h3 className="mt-1 font-bold text-[16px] text-[#0B3B36]">{p.title}</h3>
+                  <div className="mt-4 flex items-center justify-between">
+                    <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold text-[13px] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="cart" className="w-4 h-4" />أضف للسلة</button>
+                    <span className="font-extrabold text-[#0B3B36] text-[17px]" dir="ltr">{p.price}</span>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+      <Footer />
+    </>
+  );
+}

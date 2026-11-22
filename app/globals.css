@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --color-beige: #F5F1EA;
+  --color-pastel: #D9EDDF;
+  --color-mint: #7FC8A9;
+  --color-midnight: #14524A;
+  --color-deep: #0B3B36;
+  --font-alexandria: "Alexandria", "Readex Pro", "Noto Sans Arabic", sans-serif;
+}
+
+html { direction: rtl; }
+body {
+  font-family: var(--font-alexandria);
+  background: #fff;
+  color: #1a1a1a;
+}
