@@ -3,11 +3,12 @@ import Footer from "@/components/Footer";
 import { Icon } from "@/components/Icon";
 import Link from "next/link";
 import { A10, A11, A12, A32, A33 } from "@/lib/assets";
+import AddToCart from "@/components/AddToCart";
 
 const ALSO = [
-  { img: A10, cat: "مستلزمات طبية", reviews: "(92)", title: "جهاز ضغط إلكتروني ذكي", price: "$120.00" },
-  { img: A11, cat: "أدوات تعليمية", reviews: "(45)", title: "مجهر تعليمي رقمي HD", price: "$450.00" },
-  { img: A12, cat: "مستلزمات طبية", reviews: "(128)", title: "سماعة طبية احترافية Pro-X", price: "$189.00" },
+  { id: "SN-A10", num: 120, img: A10, cat: "مستلزمات طبية", reviews: "(92)", title: "جهاز ضغط إلكتروني ذكي", price: "$120.00" },
+  { id: "SN-A11", num: 450, img: A11, cat: "أدوات تعليمية", reviews: "(45)", title: "مجهر تعليمي رقمي HD", price: "$450.00" },
+  { id: "SN-A12", num: 189, img: A12, cat: "مستلزمات طبية", reviews: "(128)", title: "سماعة طبية احترافية Pro-X", price: "$189.00" },
 ];
 const SERVICES = [
   { icon: "user", t: "دعم المرضى" },
@@ -46,14 +47,8 @@ export default function ProductPage() {
               <span className="text-[18px] text-neutral-400 line-through">$199.00</span>
             </div>
             <p className="mt-5 text-[14.5px] leading-8 text-neutral-600">يتميز كرسي ميريل بخطوطه المنحنية الأنيقة وآلية قابلة للتعديل توفر راحة فائقة للاستخدام الطبي والتعليمي الطويل. صُمم خصيصاً لدعم العمود الفقري وتوفير جلسة صحية تقلل من الإجهاد البدني، مع قماش طبي مضاد للبكتيريا سهل التنظيف.</p>
-            <div className="mt-6 flex items-center gap-3">
-              <div className="h-12 rounded-xl border border-black/10 inline-flex items-center">
-                <button className="w-11 h-full text-lg font-bold text-[#0B3B36]">−</button>
-                <span className="w-8 text-center font-bold text-[#0B3B36]">1</span>
-                <button className="w-11 h-full text-lg font-bold text-[#0B3B36]">+</button>
-              </div>
-              <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center gap-2 hover:bg-[#6cb899] transition"><Icon name="bag" className="w-4.5 h-4.5" />أضف إلى السلة</button>
-              <button className="w-12 h-12 rounded-xl border border-black/10 inline-flex items-center justify-center text-neutral-400 hover:text-red-500 transition"><Icon name="heart" className="w-5 h-5" /></button>
+            <div className="mt-6">
+              <AddToCart id="SN-MERIL" title="ميريل الطبي المريح" price={149.99} img={A32} variant="الكراسي" />
             </div>
             <ul className="mt-8 space-y-4 text-[14px] text-neutral-700 rounded-2xl bg-[#F5FAF7] p-5">
               <li className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name="zap" className="w-5 h-5" /></span>شحن مجاني خلال 3-5 أيام عمل</li>
@@ -89,7 +84,7 @@ export default function ProductPage() {
                   <div className="flex items-center gap-1.5 text-[12px] text-neutral-400 justify-end"><span>{p.reviews}</span><span className="text-[#F5B301] tracking-tighter">★★★★★</span></div>
                   <h3 className="mt-1 font-bold text-[16px] text-[#0B3B36]">{p.title}</h3>
                   <div className="mt-4 flex items-center justify-between">
-                    <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold text-[13px] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="cart" className="w-4 h-4" />أضف للسلة</button>
+                    <AddToCart compact id={p.id} title={p.title} price={p.num} img={p.img} />
                     <span className="font-extrabold text-[#0B3B36] text-[17px]" dir="ltr">{p.price}</span>
                   </div>
                 </div>
