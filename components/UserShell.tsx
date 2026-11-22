@@ -1,3 +1,4 @@
+import { ContentGate } from "@/components/Skeleton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Icon } from "@/components/Icon";
@@ -31,7 +32,7 @@ export default function UserShell({ active, children }: { active: string; childr
           </nav>
           <Link href="/login" className="flex items-center gap-3 rounded-xl px-4 py-3 text-[14px] font-semibold text-red-500 hover:bg-red-50 transition"><Icon name="logout" className="w-5 h-5" />تسجيل الخروج</Link>
         </aside>
-        <main className="flex-1 px-4 lg:px-10 py-10 min-w-0">{children}</main>
+        <main className="flex-1 px-4 lg:px-10 py-10 min-w-0"><ContentGate>{children}</ContentGate></main>
       </div>
       <Footer />
     </>

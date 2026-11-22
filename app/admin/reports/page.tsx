@@ -44,8 +44,8 @@ export default function AdminReports() {
   const [detail, setDetail] = useState<Cat | null>(null);
   const [geoAll, setGeoAll] = useState(false);
 
-  const cats = CATS.filter((c) => q.trim() === "" || c.name.includes(q.trim()));
-  const cities = geoAll ? [...CITIES, ...MORE_CITIES] : CITIES;
+  const cats = CATS.filter((c) => (q.trim() === "" || c.name.includes(q.trim())) && (search.trim() === "" || c.name.includes(search.trim()) || c.status.includes(search.trim())));
+  const cities = (geoAll || search.trim() ? [...CITIES, ...MORE_CITIES] : CITIES).filter((c) => search.trim() === "" || c.n.includes(search.trim()) || CATS.some((k) => k.name.includes(search.trim())));
 
   const downloadCat = (c: Cat) => {
     const csv = "﻿" + [["الفئة", "إجمالي المبيعات", "عدد الطلبات", "متوسط التقييم", "الحالة"].join(","), [c.name, c.sales, c.orders, c.rating, c.status].join(",")].join("\n");
@@ -62,7 +62,7 @@ export default function AdminReports() {
     <AdminShell active="/admin/reports">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="relative">
-          <input value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && search.trim()) toast("البحث في التحليلات غير متاح في النسخة التجريبية"); }} className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." />
           <Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" />
         </div>
         <div className="flex items-center gap-3">

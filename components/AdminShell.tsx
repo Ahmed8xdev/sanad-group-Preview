@@ -1,3 +1,4 @@
+import { ContentGate } from "@/components/Skeleton";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Icon } from "@/components/Icon";
@@ -31,7 +32,7 @@ export default function AdminShell({ active, children }: { active: string; child
             <Icon name="logout" className="w-4.5 h-4.5 text-neutral-400" />
           </div>
         </aside>
-        <main className="flex-1 px-4 lg:px-10 py-10 min-w-0">{children}</main>
+        <main className="flex-1 px-4 lg:px-10 py-10 min-w-0"><ContentGate>{children}</ContentGate></main>
       </div>
       <Footer />
     </>

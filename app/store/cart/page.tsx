@@ -18,6 +18,9 @@ const ALSO = [
 export default function CartPage() {
   const [items, setItems] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const [code, setCode] = useState("");
+  const [applied, setApplied] = useState(false);
+  const [codeMsg, setCodeMsg] = useState("");
   useEffect(() => {
     setItems(getCart());
     setReady(true);
@@ -33,7 +36,8 @@ export default function CartPage() {
   };
   const subtotal = items.reduce((s, it) => s + it.price * it.qty, 0);
   const discount = Math.round(subtotal * 0.039669 * 100) / 100;
-  const total = subtotal - discount;
+  const coupon = applied ? Math.round(subtotal * 0.1 * 100) / 100 : 0;
+  const total = subtotal - discount - coupon;
 
   return (
     <>
@@ -75,13 +79,15 @@ export default function CartPage() {
           <aside className="rounded-2xl border border-black/5 bg-white shadow-sm p-6">
             <h2 className="font-extrabold text-[#0B3B36] text-[17px]">ملخص الطلب</h2>
             <div className="mt-4 flex gap-2">
-              <input className="flex-1 h-11 rounded-xl border border-black/10 px-4 text-sm outline-none" placeholder="أدخل الرمز هنا" />
-              <button onClick={() => toast("تم تطبيق كود الخصم")} className="h-11 px-5 rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold">تطبيق</button>
+              <input value={code} onChange={(e) => setCode(e.target.value)} className="flex-1 h-11 rounded-xl border border-black/10 px-4 text-sm outline-none" placeholder="أدخل الرمز هنا (جرّب SANAD10)" dir="ltr" />
+              <button onClick={() => { const ok = code.trim().toUpperCase() === "SANAD10"; setApplied(ok); setCodeMsg(ok ? "تم تطبيق خصم ١٠٪ إضافي" : "الرمز غير صحيح"); }} className="h-11 px-5 rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold">تطبيق</button>
             </div>
+            {codeMsg && <p className={`mt-2 text-[12.5px] font-semibold ${applied ? "text-[#4CAF7D]" : "text-red-500"}`}>{codeMsg}</p>}
             <dl className="mt-5 space-y-3 text-[14px]">
               <div className="flex justify-between"><dt className="text-neutral-500">المجموع الفرعي</dt><dd className="font-bold text-[#0B3B36]" dir="ltr">{fmt(subtotal)}</dd></div>
               <div className="flex justify-between"><dt className="text-neutral-500">الشحن</dt><dd className="font-bold text-[#7FC8A9]">مجاني</dd></div>
               <div className="flex justify-between"><dt className="text-neutral-500">الخصم</dt><dd className="font-bold text-red-500" dir="ltr">-{fmt(discount)}</dd></div>
+              {applied && <div className="flex justify-between"><dt className="text-neutral-500">كود SANAD10</dt><dd className="font-bold text-red-500" dir="ltr">-{fmt(coupon)}</dd></div>}
               <div className="border-t border-black/5 pt-3 flex justify-between"><dt className="font-extrabold text-[#0B3B36]">الإجمالي</dt><dd className="font-extrabold text-[#0B3B36] text-[18px]" dir="ltr">{fmt(total)}</dd></div>
             </dl>
             <p className="mt-3 text-[12.5px] text-neutral-500 flex items-center gap-1.5"><Icon name="zap" className="w-4 h-4 text-[#7FC8A9]" />موعد التوصيل المتوقع 1 فبراير ٢٠٢٣</p>

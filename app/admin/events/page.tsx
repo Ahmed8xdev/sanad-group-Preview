@@ -117,7 +117,7 @@ export default function AdminEvents() {
           <div className="flex justify-between text-[11px] text-neutral-400 mt-1"><span>أكتوبر</span><span>سبتمبر</span><span>أغسطس</span><span>يوليو</span><span>يونيو</span><span>مايو</span></div>
         </div>
         <div className="rounded-2xl border border-black/5 bg-white shadow-sm p-6">
-          <div className="flex items-center justify-between"><button onClick={() => toast("تحميل التقارير متاح من صفحة التقارير")} className="text-[12.5px] font-semibold text-[#0B3B36] hover:underline cursor-pointer">تحميل التقرير</button><div className="text-right"><h3 className="font-extrabold text-[#0B3B36] text-[16px]">توزيع التخصصات الطبية</h3><p className="text-[12px] text-neutral-500">أكثر التخصصات طلبًا في فعاليات "يوم الخير"</p></div></div>
+          <div className="flex items-center justify-between"><a href="/admin/reports" className="text-[12.5px] font-semibold text-[#0B3B36] hover:underline cursor-pointer">تحميل التقرير</a><div className="text-right"><h3 className="font-extrabold text-[#0B3B36] text-[16px]">توزيع التخصصات الطبية</h3><p className="text-[12px] text-neutral-500">أكثر التخصصات طلبًا في فعاليات "يوم الخير"</p></div></div>
           <div className="mt-6 flex items-end justify-around gap-4 h-44">
             {SPECS.map((s, i) => (
               <div key={s} className="flex flex-col items-center gap-2 flex-1">

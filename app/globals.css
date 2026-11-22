@@ -15,3 +15,7 @@ body {
   background: #fff;
   color: #1a1a1a;
 }
+
+@keyframes sk-pulse { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+.sk { animation: sk-pulse 1.3s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

@@ -15,6 +15,7 @@ type Props = {
 
 export default function AddToCart({ id, title, price, img, variant, compact }: Props) {
   const [qty, setQty] = useState(1);
+  const [fav, setFav] = useState(false);
   const add = () => {
     addToCart({ id, title, price, img, variant }, qty);
     toast("تمت الإضافة إلى السلة");
@@ -35,7 +36,7 @@ export default function AddToCart({ id, title, price, img, variant, compact }: P
       <button onClick={add} className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center gap-2 hover:bg-[#6cb899] transition">
         <Icon name="bag" className="w-4.5 h-4.5" />أضف إلى السلة
       </button>
-      <button onClick={() => toast("تمت الإضافة إلى المفضلة")} className="w-12 h-12 rounded-xl border border-black/10 inline-flex items-center justify-center text-neutral-400 hover:text-red-500 transition">
+      <button aria-pressed={fav} onClick={() => { setFav((f) => !f); toast(fav ? "تمت الإزالة من المفضلة" : "تمت الإضافة إلى المفضلة"); }} className={`w-12 h-12 rounded-xl border inline-flex items-center justify-center transition ${fav ? "border-red-300 bg-red-50 text-red-500" : "border-black/10 text-neutral-400 hover:text-red-500"}`}>
         <Icon name="heart" className="w-5 h-5" />
       </button>
     </div>

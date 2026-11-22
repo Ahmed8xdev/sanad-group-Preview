@@ -31,9 +31,14 @@ export default function AdminProducts() {
   const [view, setView] = useState<It | null>(null);
   const [edit, setEdit] = useState<It | null>(null);
   const [del, setDel] = useState<It | null>(null);
+  const [adv, setAdv] = useState(false);
+  const [catF, setCatF] = useState("الكل");
+  const [provF, setProvF] = useState("الكل");
   const [form, setForm] = useState({ name: "", price: "", provider: "" });
 
-  const filtered = items.filter((it) => tab === "الكل" || (tab === "المنشورة" ? it.pub : !it.pub));
+  const cats = ["الكل", ...Array.from(new Set(items.map((i) => i.cat)))];
+  const provs = ["الكل", ...Array.from(new Set(items.map((i) => i.provider)))];
+  const filtered = items.filter((it) => (tab === "الكل" || (tab === "المنشورة" ? it.pub : !it.pub)) && (catF === "الكل" || it.cat === catF) && (provF === "الكل" || it.provider === provF));
   const pages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const cur = Math.min(page, pages - 1);
   const rows = filtered.slice(cur * PER_PAGE, cur * PER_PAGE + PER_PAGE);
@@ -66,7 +71,7 @@ export default function AdminProducts() {
       </div>
       <div className="mt-6 rounded-2xl border border-black/5 bg-white shadow-sm overflow-hidden">
         <div className="p-4 flex items-center justify-between border-b border-black/5">
-          <button onClick={() => toast("التصفية المتقدمة غير متاحة في النسخة التجريبية")} className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />تصفية متقدمة</button>
+          <button onClick={() => setAdv((v) => !v)} className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />تصفية متقدمة</button>
           <div className="flex items-center gap-2 text-[13px]">
             <b className="text-[#0B3B36] text-[15px] ml-2">قائمة العناصر</b>
             {TABS.map((t) => (
@@ -74,6 +79,15 @@ export default function AdminProducts() {
             ))}
           </div>
         </div>
+        {adv && (
+          <div className="p-4 border-b border-black/5 bg-[#F5FAF7] flex flex-wrap items-center gap-3 text-[13px]">
+            <label className="flex items-center gap-2 font-semibold text-[#0B3B36]">التصنيف
+              <select value={catF} onChange={(e) => { setCatF(e.target.value); setPage(0); }} className="h-10 rounded-xl border border-black/10 bg-white px-3">{cats.map((c) => <option key={c}>{c}</option>)}</select></label>
+            <label className="flex items-center gap-2 font-semibold text-[#0B3B36]">المزود
+              <select value={provF} onChange={(e) => { setProvF(e.target.value); setPage(0); }} className="h-10 rounded-xl border border-black/10 bg-white px-3">{provs.map((c) => <option key={c}>{c}</option>)}</select></label>
+            <button onClick={() => { setCatF("الكل"); setProvF("الكل"); setPage(0); }} className="h-10 px-4 rounded-xl border border-black/10 bg-white font-bold text-[#0B3B36]">إعادة ضبط</button>
+          </div>
+        )}
         <div className="overflow-x-auto"><table className="w-full text-[13.5px] min-w-[820px]">
           <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 text-right font-semibold">العنصر</th><th className="p-4 text-right font-semibold">التصنيف</th><th className="p-4 text-right font-semibold">المزود / المحاضر</th><th className="p-4 text-right font-semibold">السعر</th><th className="p-4 text-right font-semibold">الحالة</th><th className="p-4 text-right font-semibold">الإجراءات</th></tr></thead>
           <tbody>{rows.map((it) => (
