@@ -4,7 +4,7 @@ import { Icon } from "@/components/Icon";
 import { A67, A51 } from "@/lib/assets";
 
 const INFO = [
-  { icon: "pin", title: "العنوان الرئيسي", lines: ["طريق الملك فهد، حي المروج، الرياض 12613،", "المملكة العربية السعودية"] },
+  { icon: "pin", title: "العنوان الرئيسي", lines: ["طريق الملك فهد، حي المريع، الرياض 12613،", "المملكة العربية السعودية"] },
   { icon: "phone", title: "رقم الهاتف", lines: ["+966 11 123 4567", "+966 50 987 6543"], ltr: true },
   { icon: "mail", title: "البريد الإلكتروني", lines: ["support@sanadgroup.com", "info@sanadgroup.com"] },
 ];
@@ -74,9 +74,9 @@ export default function ContactPage() {
                 <div>
                   <h3 className="font-bold text-[15px] text-[#0B3B36]">قنوات التواصل الاجتماعي</h3>
                   <div className="flex gap-3 mt-2 text-[#0B3B36]">
-                    <Icon name="chat" className="w-4 h-4" />
-                    <span className="font-bold text-sm">@</span>
                     <span className="text-sm">🌐</span>
+                    <span className="font-bold text-sm">@</span>
+                    <Icon name="chat" className="w-4 h-4" />
                   </div>
                 </div>
               </div>

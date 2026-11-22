@@ -6,13 +6,13 @@ import { A9, A43, A42, A34 } from "@/lib/assets";
 const TABS = ["جميع الدورات", "السريرية", "الإدارية", "الأخلاقيات الحيوية"];
 
 const COURSES = [
-  { img: A43, badge: "ساعتان معتمدتان", title: "دعم القلب المتقدم (ACLS)", meta: ["14 ساعة", "1,200+ متدرب"] },
-  { img: A42, badge: "5 ساعات معتمدة", title: "القيادة في الرعاية الصحية", meta: ["8 أسابيع", "850+ متدرب"] },
-  { img: A34, badge: "3 ساعات معتمدة", title: "التصوير التشخيصي الحديث", meta: ["20 ساعة", "400+ متدرب"] },
+  { img: A43, badge: "ساعتان معتمدتان", title: "دعم القلب المتقدم (ACLS)", meta: ["14 ساعة", "1,200+"] },
+  { img: A42, badge: "5 ساعات معتمدة", title: "القيادة في الرعاية الصحية", meta: ["8 أسابيع", "850+"] },
+  { img: A34, badge: "3 ساعات معتمدة", title: "التصوير التشخيصي الحديث", meta: ["20 ساعة", "400+"] },
 ];
 
 const PATH = [
-  { icon: "book", title: "التأسيس", desc: "بناء المعرفة النظرية والسريرية الأساسية", filled: false },
+  { icon: "grad", title: "التأسيس", desc: "بناء المعرفة النظرية والسريرية الأساسية", filled: false },
   { icon: "stetho", title: "التخصص", desc: "تركيز الخبرات في مجالات طبية دقيقة", filled: false },
   { icon: "chart", title: "القيادة", desc: "تطوير مهارات الإدارة والقيادة الصحية", filled: false },
   { icon: "award", title: "مجلس الخبراء", desc: "الاعتماد الدولي والتميز المهني الأقصى", filled: true },
@@ -90,7 +90,7 @@ export default function CoursesPage() {
                   <h3 className="font-bold text-[17px] text-[#0B3B36] text-center">{c.title}</h3>
                   <div className="mt-3 flex items-center justify-center gap-5 text-[12px] text-neutral-400">
                     <span className="inline-flex items-center gap-1"><Icon name="clock" className="w-3.5 h-3.5" />{c.meta[0]}</span>
-                    <span className="inline-flex items-center gap-1"><Icon name="users" className="w-3.5 h-3.5" />{c.meta[1]}</span>
+                    <span className="inline-flex items-center gap-1"><Icon name="users" className="w-3.5 h-3.5" /><span dir="ltr">{c.meta[1]}</span> متدرب</span>
                   </div>
                   <a href="/courses/details" className="mt-4 block rounded-xl border-2 border-[#0B3B36] text-[#0B3B36] text-center text-sm font-bold py-2.5 hover:bg-[#0B3B36] hover:text-white transition">سجل الآن</a>
                 </div>

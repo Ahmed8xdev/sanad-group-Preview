@@ -9,7 +9,7 @@ const SERVICES = [
   { icon: "heart", title: "استشارات تخصصية", desc: "لقاءات مباشرة مع أطباء استشاريين في مختلف التخصصات الطبية." },
 ];
 
-const GALLERY = [A13, A15, A17, A19, A14, A16, A18, A20];
+const GALLERY = [A19, A20, A17, A18, A15, A16, A13, A14];
 
 export default function YoumAlkheirPage() {
   return (
@@ -38,13 +38,13 @@ export default function YoumAlkheirPage() {
         {/* Next event */}
         <section className="bg-[#F8F6F2] mt-16">
           <div className="mx-auto max-w-[1200px] px-4 lg:px-8 py-16 grid lg:grid-cols-2 gap-10 items-center">
-            <div className="relative order-2 lg:order-1">
+            <div className="relative order-2">
               <img src={A51} alt="الموقع" className="rounded-3xl w-full object-cover shadow-lg" />
-              <span className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-xl bg-[#0B3B36] text-white text-sm font-bold px-6 h-11 inline-flex items-center gap-2">
+              <span className="absolute bottom-4 right-4 rounded-xl bg-[#0B3B36] text-white text-sm font-bold px-6 h-11 inline-flex items-center gap-2">
                 الاتجاهات <Icon name="pin" className="w-4 h-4" />
               </span>
             </div>
-            <div className="order-1 lg:order-2">
+            <div className="order-1">
               <h2 className="text-[30px] font-extrabold text-[#0B3B36]">الفعالية القادمة</h2>
               <p className="mt-3 text-neutral-600 text-[15px] leading-8">انضم إلينا في يوم طبي شامل يضم تخصصات العيون، الباطنية، والأطفال. سيقام الحدث في قلب العاصمة.</p>
               <div className="mt-6 flex gap-3" dir="rtl">

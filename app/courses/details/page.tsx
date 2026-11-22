@@ -13,9 +13,9 @@ const MODULES = [
   { t: "الموديول الثالث: سيناريوهات متقدمة", meta: "8 دروس • 240 دقيقة", lessons: [] },
 ];
 const RELATED = [
-  { img: A54, cme: "CME 4.0", title: "دعم الحياة المتقدم للأطفال (PALS)", rating: "4.8", dur: "10 ساعات", price: "550 ريال" },
-  { img: A55, cme: null, title: "قراءة تخطيط القلب للمبتدئين", rating: "4.9", dur: "8 ساعات", price: "300 ريال" },
   { img: A56, cme: "CME 2.0", title: "أساسيات الإنعاش القلبي الرئوي (BLS)", rating: "4.7", dur: "4 ساعات", price: "250 ريال" },
+  { img: A55, cme: null, title: "قراءة تخطيط القلب للمبتدئين", rating: "4.9", dur: "8 ساعات", price: "300 ريال" },
+  { img: A54, cme: "CME 4.0", title: "دعم الحياة المتقدم للأطفال (PALS)", rating: "4.8", dur: "10 ساعات", price: "550 ريال" },
 ];
 
 export default function CourseDetailsPage() {
@@ -39,21 +39,21 @@ export default function CourseDetailsPage() {
             </div>
             <div className="relative mt-6 rounded-3xl overflow-hidden">
               <img src={A52} alt="" className="w-full h-[380px] object-cover" />
-              <span className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/80 backdrop-blur inline-flex items-center justify-center cursor-pointer hover:scale-105 transition"><Icon name="eye" className="w-6 h-6 text-[#0B3B36]" /></span>
+              <span className="absolute inset-0 m-auto w-16 h-16 rounded-full bg-white/80 backdrop-blur inline-flex items-center justify-center cursor-pointer hover:scale-105 transition"><Icon name="play" className="w-6 h-6 text-[#0B3B36] mr-1" /></span>
             </div>
           </div>
 
           <aside className="rounded-3xl border border-black/5 bg-white shadow-lg p-7 h-fit">
-            <div className="text-[28px] font-extrabold text-[#0B3B36]">450 ريال</div>
+            <div className="text-[28px] font-extrabold text-[#0B3B36]">٤٥٠ ريال</div>
             <div className="text-[12px] text-neutral-500 mt-1">شامل ضريبة القيمة المضافة وشهادة الإتمام</div>
             <button className="mt-5 w-full rounded-xl bg-[#0B3B36] text-white font-bold h-12 inline-flex items-center justify-center gap-2 hover:bg-[#14524A] transition"><Icon name="cart" className="w-4.5 h-4.5" />سجل الآن</button>
             <button className="mt-3 w-full rounded-xl border-2 border-[#0B3B36]/20 text-[#0B3B36] font-bold h-12 hover:bg-[#F0F5F2] transition">أضف إلى المفضلة</button>
             <div className="mt-6 text-[14px] font-bold text-[#0B3B36]">تتضمن هذه الدورة:</div>
             <ul className="mt-3 space-y-3 text-[13.5px] text-neutral-600">
-              <li className="flex items-center gap-2"><Icon name="eye" className="w-4.5 h-4.5 text-[#7FC8A9]" />24 فيديو تعليمي بدقة عالية</li>
-              <li className="flex items-center gap-2"><Icon name="download" className="w-4.5 h-4.5 text-[#7FC8A9]" />15 مورد قابل للتحميل</li>
-              <li className="flex items-center gap-2"><Icon name="grid" className="w-4.5 h-4.5 text-[#7FC8A9]" />الوصول من الجوال والحاسوب</li>
-              <li className="flex items-center gap-2"><Icon name="clock" className="w-4.5 h-4.5 text-[#7FC8A9]" />وصول مدى الحياة للمحتوى</li>
+              <li className="flex items-center gap-2">24 فيديو تعليمي بدقة عالية<Icon name="film" className="w-4.5 h-4.5 text-[#7FC8A9]" /></li>
+              <li className="flex items-center gap-2">15 مورد قابل للتحميل<Icon name="download" className="w-4.5 h-4.5 text-[#7FC8A9]" /></li>
+              <li className="flex items-center gap-2">الوصول من الجوال والحاسوب<Icon name="monitor" className="w-4.5 h-4.5 text-[#7FC8A9]" /></li>
+              <li className="flex items-center gap-2">وصول مدى الحياة للمحتوى<Icon name="history" className="w-4.5 h-4.5 text-[#7FC8A9]" /></li>
             </ul>
           </aside>
         </div>
@@ -98,8 +98,8 @@ export default function CourseDetailsPage() {
 
           <div className="mt-10 rounded-2xl bg-[#F8F6F2] p-7 max-w-4xl">
             <h3 className="flex items-center gap-2 font-extrabold text-[#0B3B36] text-[17px]"><Icon name="users" className="w-5 h-5" />الفئة المستهدفة</h3>
-            <ul className="mt-4 space-y-2.5 text-[14px] text-neutral-600 list-disc pr-5">
-              {AUDIENCE.map((a) => <li key={a}>{a}</li>)}
+            <ul className="mt-4 space-y-2.5 text-[14px] text-neutral-600">
+              {AUDIENCE.map((a) => <li key={a} className="flex items-center justify-between gap-4"><span>{a}</span><span className="text-neutral-400 shrink-0">•</span></li>)}
             </ul>
           </div>
 

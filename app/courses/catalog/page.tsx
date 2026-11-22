@@ -4,20 +4,20 @@ import { Icon } from "@/components/Icon";
 import { A44, A45, A46, A47, A48, A49 } from "@/lib/assets";
 
 const COURSES = [
-  { img: A44, hours: "10 ساعات معتمدة", cat: "السريرية", rating: "4.8", title: "أساسيات الرعاية الحرجة لحديثي الولادة", desc: "دليل شامل للأطباء والممرضين للتعامل مع الحالات الحرجة في وحدة العناية المركزة...", dur: "12 ساعة", students: "1.2k+ طالب" },
+  { img: A44, hours: "10 ساعات معتمدة", cat: "السريرية", rating: "4.8", title: "أساسيات الرعاية الحرجة لحديثي الولادة", desc: "دليل شامل للأطباء والممرضين للتعامل مع الحالات الحرجة في وحدة العناية المركزة...", dur: "12 ساعة", students: "+1.2k" },
   { img: A45, hours: "8 ساعات معتمدة", cat: "الإدارية", rating: "4.9", title: "إدارة الأزمات والقيادة الصحية", desc: "تطوير المهارات القيادية اللازمة لإدارة الفرق الطبية بكفاءة خلال الظروف الطارئة...", dur: "", students: "", enrolled: 65 },
-  { img: A46, hours: "5 ساعات معتمدة", cat: "الأخلاقيات", rating: "4.7", title: "أخلاقيات الممارسة الطبية الحديثة", desc: "دراسة معمقة للتحديات الأخلاقية في العصر الرقمي والتعامل مع خصوصية بيانات المرض...", dur: "4 ساعات", students: "850+ طالب" },
-  { img: A47, hours: "15 ساعة معتمدة", cat: "الأشعة", rating: "5.0", title: "تفسير صور الأشعة المقطعية المتقدمة", desc: "كورس تدريبي مكثف على قراءة وتحليل نتائج الأشعة المقطعية لمختلف مناطق الجسم بدقة.", dur: "18 ساعة", students: "500+ طالب" },
-  { img: A48, hours: "7 ساعات معتمدة", cat: "الصيدلة", rating: "4.6", title: "التفاعلات الدوائية والتطبيقات السريرية", desc: "فهم أعمق للتفاعلات الدوائية المعقدة وكيفية تحسين الوصفات الطبية لسلامة...", dur: "9 ساعات", students: "2.1k+ طالب" },
-  { img: A49, hours: "6 ساعات معتمدة", cat: "السياسات", rating: "4.8", title: "حوكمة الأنظمة الصحية والجودة", desc: "آليات تطبيق معايير الجودة العالمية في المستشفيات والمراكز الطبية لتحقيق أفضل...", dur: "8 ساعات", students: "1.5k+ طالب" },
+  { img: A46, hours: "5 ساعات معتمدة", cat: "الأخلاقيات", rating: "4.7", title: "أخلاقيات الممارسة الطبية الحديثة", desc: "دراسة معمقة للتحديات الأخلاقية في العصر الرقمي والتعامل مع خصوصية بيانات المرض...", dur: "4 ساعات", students: "850+" },
+  { img: A47, hours: "15 ساعة معتمدة", cat: "الأشعة", rating: "5.0", title: "تفسير صور الأشعة المقطعية المتقدمة", desc: "كورس تدريبي مكثف على قراءة وتحليل نتائج الأشعة المقطعية لمختلف مناطق الجسم بدقة.", dur: "18 ساعة", students: "500+" },
+  { img: A48, hours: "7 ساعات معتمدة", cat: "الصيدلة", rating: "4.6", title: "التفاعلات الدوائية والتطبيقات السريرية", desc: "فهم أعمق للتفاعلات الدوائية المعقدة وكيفية تحسين الوصفات الطبية لسلامة...", dur: "9 ساعات", students: "+2.1k" },
+  { img: A49, hours: "6 ساعات معتمدة", cat: "السياسات", rating: "4.8", title: "حوكمة الأنظمة الصحية والجودة", desc: "آليات تطبيق معايير الجودة العالمية في المستشفيات والمراكز الطبية لتحقيق أفضل...", dur: "8 ساعات", students: "+1.5k" },
 ];
 
 const CATS = ["جميع الدورات", "السريرية", "الإدارية", "الأخلاقيات الحيوية", "طب الطوارئ"];
 const PATH = [
-  { icon: "book", t: "المستوى التأسيسي", d: "بناء المعرفة القاعدية في تخصصك الصحي." },
-  { icon: "chart", t: "المستوى المتوسط", d: "تعميق المهارات السريرية والتشخيصية." },
+  { icon: "stairs", t: "المستوى التأسيسي", d: "بناء المعرفة القاعدية في تخصصك الصحي." },
+  { icon: "trend", t: "المستوى المتوسط", d: "تعميق المهارات السريرية والتشخيصية." },
   { icon: "award", t: "المستوى المتقدم", d: "التخصص الدقيق والتعامل مع الحالات المعقدة." },
-  { icon: "cert", t: "البورد الخبير", d: "الاعتماد المهني الأعلى والقيادة العلمية." },
+  { icon: "trophy", t: "البورد الخبير", d: "الاعتماد المهني الأعلى والقيادة العلمية." },
 ];
 
 export default function CourseCatalogPage() {
@@ -32,11 +32,11 @@ export default function CourseCatalogPage() {
             <h1 className="mt-5 text-[38px] lg:text-[48px] font-extrabold text-[#0B3B36]">اكتشف دوراتنا الطبية المتخصصة</h1>
             <p className="mt-4 text-neutral-600 text-[15px] leading-8 max-w-2xl mx-auto">نقدم أفضل البرامج التدريبية المعتمدة في مجالات التمريض، الإسعافات الأولية، والإدارة الطبية لتطوير مهاراتك المهنية والارتقاء بمسيرتك العملية.</p>
             <div className="mt-8 mx-auto max-w-xl rounded-2xl bg-white shadow-md flex items-center p-2 gap-2">
-              <button className="rounded-xl bg-[#0B3B36] text-white font-bold px-6 h-11 shrink-0 hover:bg-[#14524A] transition">ابحث الآن</button>
               <div className="flex-1 flex items-center gap-2 px-3 text-neutral-400">
                 <input className="w-full h-11 text-sm outline-none bg-transparent text-right" placeholder="ابحث عن كورس طبي، مدرب، أو تخصص..." />
                 <Icon name="search" className="w-5 h-5 shrink-0" />
               </div>
+              <button className="rounded-xl bg-[#0B3B36] text-white font-bold px-6 h-11 shrink-0 hover:bg-[#14524A] transition">ابحث الآن</button>
             </div>
           </div>
         </section>
@@ -85,7 +85,7 @@ export default function CourseCatalogPage() {
                     <>
                       <div className="mt-4 pt-3 border-t border-black/5 flex items-center gap-4 text-[12.5px] text-neutral-500">
                         <span className="inline-flex items-center gap-1"><Icon name="clock" className="w-4 h-4" />{c.dur}</span>
-                        <span className="inline-flex items-center gap-1"><Icon name="users" className="w-4 h-4" />{c.students}</span>
+                        <span className="inline-flex items-center gap-1"><Icon name="users" className="w-4 h-4" /><span dir="ltr">{c.students}</span> طالب</span>
                       </div>
                       <button className="mt-4 w-full rounded-xl bg-[#0B3B36] text-white font-bold h-11 hover:bg-[#14524A] transition">سجل الآن</button>
                     </>
