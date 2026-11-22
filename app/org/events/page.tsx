@@ -1,5 +1,6 @@
 import OrgShell from "@/components/OrgShell";
 import { Icon } from "@/components/Icon";
+import ExportBtn from "@/components/ExportBtn";
 import { A27, A28, A29, A30 } from "@/lib/assets";
 
 const KPIS = [
@@ -58,7 +59,7 @@ export default function OrgEvents() {
       <div className="mt-8 grid lg:grid-cols-2 gap-6">
         <section>
           <div className="flex items-center justify-between">
-            <button className="rounded-xl border border-black/10 text-[12.5px] font-bold text-[#0B3B36] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير PDF</button>
+            <ExportBtn label="تصدير PDF" icon="download" method="print" className="rounded-xl border border-black/10 text-[12.5px] font-bold text-[#0B3B36] px-4 h-10 inline-flex items-center gap-1.5" />
             <h3 className="font-extrabold text-[#0B3B36] text-[16px]">قائمة المرضى (يوم الخير - الغردقة)</h3>
           </div>
           <div className="mt-4 space-y-3">

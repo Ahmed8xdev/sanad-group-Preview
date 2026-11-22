@@ -45,7 +45,7 @@ export default function Header() {
         </div>
         <HeaderActions />
         <Link href="/" className="shrink-0">
-          <img src="/logo.svg" alt="Sanad Group" className="h-8 lg:h-10" />
+          <img src="/logo-dark.png" alt="Sanad Group" className="h-8 lg:h-10" />
         </Link>
       </div>
     </header>

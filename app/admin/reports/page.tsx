@@ -1,5 +1,6 @@
 import AdminShell from "@/components/AdminShell";
 import { Icon } from "@/components/Icon";
+import ExportBtn from "@/components/ExportBtn";
 
 const KPIS = [
   { icon: "bag", label: "متوسط قيمة الطلب", value: "١,٤٥٠ ج.م", delta: "+٨.٤٪", up: true },
@@ -15,6 +16,10 @@ const CITIES = [
   { n: "أسيوط", v: "٣.٨ك", h: 80 },
   { n: "طنطا", v: "٢.٥ك", h: 70 },
 ];
+const EXPORT_TXNS = [["الشركة","المنتج","المبلغ","الحالة","التاريخ"],
+["أكمل جروب","جهاز استشعار ضغط","٥٬٤٠٠ ج.م","مكتمل","٢٠٢٣/١١/١٥"],
+["ميدكير","طقم أسنان","٢٬٨٠٠ ج.م","قيد المعالجة","٢٠٢٣/١١/١٤"],
+["الأمل","سماعة طبية","١٬٢٠٠ ج.م","مكتمل","٢٠٢٣/١١/١٣"]];
 const CATS = [
   { name: "الأجهزة الطبية المتخصصة", icon: "medkit", sales: "٨٤٠,٠٠٠ ج.م", orders: "١,٢٤٠ طلب", rating: "٤.٨/٥", status: "أداء مرتفع" },
   { name: "الأدوية والمكملات", icon: "medkit", sales: "٤٢٥,٠٠٠ ج.م", orders: "٣,٨٥٠ طلب", rating: "٤.٥/٥", status: "أداء مستقر" },
@@ -26,8 +31,8 @@ export default function AdminReports() {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="relative"><input className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." /><Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" /></div>
         <div className="flex items-center gap-3">
-          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="file" className="w-4 h-4" />تصدير PDF</button>
-          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="file" className="w-4 h-4" />تصدير Excel</button>
+          <ExportBtn label="تصدير PDF" icon="file" method="print" dark />
+          <ExportBtn label="تصدير Excel" icon="file" method="csv" rows={EXPORT_TXNS} filename="sanad-admin-report.csv" dark />
           <span className="w-10 h-10 inline-flex items-center justify-center text-neutral-500"><Icon name="bell" className="w-5 h-5" /></span>
         </div>
       </div>

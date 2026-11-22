@@ -1,5 +1,6 @@
 import AdminShell from "@/components/AdminShell";
 import { Icon } from "@/components/Icon";
+import ExportBtn from "@/components/ExportBtn";
 
 const PROVIDERS = [
   { init: "م.ش", name: "مؤسسة ميديكال شوب", joined: "٢٠٢٣/٠١/١٢", cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", products: "١٥٦ منتج", revenue: "٤٥,٨٠٠ ج.م", verified: true },
@@ -23,7 +24,7 @@ export default function AdminProviders() {
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
           <button className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />تصفية</button>
-          <button className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير</button>
+          <ExportBtn label="تصدير" icon="download" method="csv" rows={[["الاسم","الحالة","المنتجات","إجمالي المبيعات","تاريخ الانضمام"],["أكمل جروب","نشط","٢٤","١٢٬٥٠٠ ج.م","٢٠٢٣/٠١/١٢"],["ميديكير لاين","معلق","١٨","٨٬٣٠٠ ج.م","٢٠٢٣/٠٨/٠٨"],["الأمل الطبية","نشط","٣٢","٢١٬٧٠٠ ج.م","٢٠٢٣/١٠/٠٥"],["صحتي أولاً","نشط","١٥","٦٬٩٠٠ ج.م","٢٠٢٣/٠١/١٠"]]} filename="sanad-providers.csv" />
         </div>
         <div className="flex gap-5 text-[13.5px] font-semibold border-b border-black/5">
           <span className="pb-2 border-b-2 border-[#0B3B36] text-[#0B3B36]">الكل (١٤٢)</span>

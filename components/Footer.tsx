@@ -6,7 +6,7 @@ export default function Footer() {
     <footer className="bg-[#0B3B36] text-white">
       <div className="mx-auto max-w-[1320px] px-4 lg:px-8 py-16 grid gap-12 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <img src="/logo-white.svg" alt="Sanad Group" className="h-11 mb-5" />
+          <img src="/logo-white.png" alt="Sanad Group" className="h-11 mb-5" />
           <p className="text-[13px] leading-7 text-white/65">
             نحن ملتزمون بتوفير أفضل الحلول الطبية والتعليمية لعملائنا في جميع أنحاء المنطقة، مع التركيز على الجودة والابتكار.
           </p>

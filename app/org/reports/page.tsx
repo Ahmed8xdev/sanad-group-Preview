@@ -1,5 +1,6 @@
 import OrgShell from "@/components/OrgShell";
 import { Icon } from "@/components/Icon";
+import ExportBtn from "@/components/ExportBtn";
 
 const KPIS = [
   { icon: "wallet2", label: "إجمالي المبيعات", value: "٢٤٥,٨٠٠ ج.م", sub: "↑١٢٪ مقارنة بالشهر السابق" },
@@ -23,8 +24,8 @@ export default function OrgReports() {
     <OrgShell active="التقارير والإحصائيات">
       <div className="flex items-start justify-between gap-4">
         <div className="flex gap-2">
-          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير CSV</button>
-          <button className="rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] px-4 h-10 inline-flex items-center gap-1.5"><Icon name="printer" className="w-4 h-4" />تصدير PDF</button>
+          <ExportBtn label="تصدير CSV" icon="download" method="csv" rows={[["المعرف","الجهة","النوع","المبلغ","الحالة"],["#1234","صالح محمد","تبرع","٥٠٠ ج.م","مكتمل"],["#1233","أحمد علي","تبرع","١٬٢٠٠ ج.م","مكتمل"],["#1232","سارة محمود","خدمة","٣٥٠ ج.م","قيد المعالجة"],["#1231","خالد عبد الله","تبرع","٢٬٠٠٠ ج.م","مكتمل"]]} filename="sanad-transactions.csv" dark />
+          <ExportBtn label="تصدير PDF" icon="printer" method="print" />
         </div>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">التقارير المالية</h1><p className="mt-1 text-neutral-500 text-[13.5px]">نظرة شاملة على أداء المنصة المالي لهذا الشهر</p></div>
       </div>
