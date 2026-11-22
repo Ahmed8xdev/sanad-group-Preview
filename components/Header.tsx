@@ -75,7 +75,7 @@ export default function Header() {
         </nav>
         <div className="flex-1" />
         <HeaderSearch className="hidden 2xl:block w-[260px] shrink-0" />
-        <button onClick={() => setSOpen((o) => !o)} aria-label="بحث" aria-expanded={sOpen} className={`${btn} hidden lg:inline-flex 2xl:hidden`}>
+        <button onClick={() => setSOpen((o) => !o)} aria-label="بحث" aria-expanded={sOpen} className={`${btn} max-lg:hidden 2xl:hidden`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.3-4.3" /></svg>
         </button>
         <div className="relative hidden lg:block">
