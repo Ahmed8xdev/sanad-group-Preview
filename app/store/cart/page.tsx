@@ -7,7 +7,6 @@ import { A10, A11, A12, A23, A24 } from "@/lib/assets";
 const ITEMS = [
   { img: A23, title: "منظار قياس نظر", variant: "لون بيج غامق", price: "$149.99" },
   { img: A24, title: "شامبر نظارة", variant: "أخضر فاتح", price: "$149.99" },
-  { img: A10, title: "جهاز ضغط إلكتروني ذكي", variant: "أبيض", price: "$120.00" },
 ];
 const ALSO = [
   { img: A10, cat: "مستلزمات طبية", reviews: "(92)", title: "جهاز ضغط إلكتروني ذكي", price: "$120.00" },
@@ -21,7 +20,7 @@ export default function CartPage() {
       <Header />
       <main className="mx-auto max-w-[1320px] px-4 lg:px-8 py-12">
         <h1 className="text-[30px] font-extrabold text-[#0B3B36]">سلة التسوق</h1>
-        <p className="mt-1 text-neutral-500 text-[14px]">لديك 3 عنصر في سلتك</p>
+        <p className="mt-1 text-neutral-500 text-[14px]">لديك ٢ عنصر في سلتك</p>
         <div className="mt-8 grid lg:grid-cols-[1fr_380px] gap-8 items-start">
           <div className="space-y-4">
             {ITEMS.map((it) => (
