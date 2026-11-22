@@ -11,9 +11,9 @@ export default function Footer() {
             نحن ملتزمون بتوفير أفضل الحلول الطبية والتعليمية لعملائنا في جميع أنحاء المنطقة، مع التركيز على الجودة والابتكار.
           </p>
           <div className="flex gap-3 mt-5">
-            <span className="w-9 h-9 rounded-full bg-white/10 inline-flex items-center justify-center text-sm">▶</span>
-            <span className="w-9 h-9 rounded-full bg-white/10 inline-flex items-center justify-center text-sm">@</span>
             <span className="w-9 h-9 rounded-full bg-white/10 inline-flex items-center justify-center text-sm font-bold">f</span>
+            <span className="w-9 h-9 rounded-full bg-white/10 inline-flex items-center justify-center text-sm">@</span>
+            <span className="w-9 h-9 rounded-full bg-white/10 inline-flex items-center justify-center text-sm">▶</span>
           </div>
         </div>
         <div>

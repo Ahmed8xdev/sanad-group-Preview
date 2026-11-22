@@ -23,9 +23,9 @@ const WHY = [
 ];
 
 const STEPS = [
-  { n: "3", title: "دعم مستمر", desc: "متابعة دورية وتعديلات لضمان نجاحك وراحتك على المدى الطويل.", green: true },
-  { n: "2", title: "خطة مخصصة", desc: "نطور استراتيجية مصممة خصيصاً لتلبية احتياجاتك الطبية أو التعليمية" },
-  { n: "1", title: "استشارة", desc: "نلتقي بخبرائنا لمناقشة أهدافك، تحدياتك، ووضعك الحالي" },
+  { n: "3", title: "دعم مستمر", desc: "متابعة دورية وتعديلات لضمان نجاحك وراحتك على المدى الطويل.", style: "bg-[#D9EDDF] border-[#D9EDDF] text-[#2F8F7E]" },
+  { n: "2", title: "خطة مخصصة", desc: "نطور استراتيجية مصممة خصيصاً لتلبية احتياجاتك الطبية أو التعليمية", style: "bg-white border-[#7FC8A9] text-[#7FC8A9]" },
+  { n: "1", title: "استشارة", desc: "نلتقي بخبرائنا لمناقشة أهدافك، تحدياتك، ووضعك الحالي", style: "bg-[#0B3B36] border-[#0B3B36] text-white" },
 ];
 
 export default function Home() {
@@ -67,20 +67,20 @@ export default function Home() {
 
         {/* Discount cards */}
         <section className="mx-auto max-w-[1320px] px-4 lg:px-8 py-14 grid md:grid-cols-2 gap-6">
-          <div className="relative rounded-3xl overflow-hidden bg-[#7FC8A9] min-h-[240px]">
-            <img src={A10} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60" />
-            <div className="relative p-8 flex flex-col items-start gap-3">
-              <span className="text-[64px] leading-none font-extrabold text-white">25%</span>
-              <p className="text-white/95 text-[15px] font-medium">سجّل و شارك و استفيد من خصومات<br />الدورات التدريبية</p>
-              <a href="/courses" className="mt-2 rounded-xl bg-white text-[#0B3B36] text-sm font-bold px-6 h-10 inline-flex items-center">سجّل الآن</a>
-            </div>
-          </div>
           <div className="relative rounded-3xl overflow-hidden bg-[#F5F1EA] min-h-[240px]">
             <img src={A102} alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" />
             <div className="relative p-8 flex flex-col items-start gap-3">
               <span className="text-[64px] leading-none font-extrabold text-[#7FC8A9]">50%</span>
               <p className="text-[#0B3B36] text-[15px] font-medium">سجّل و شارك و استفيد من خصومات<br />الدورات التدريبية</p>
               <a href="/courses" className="mt-2 rounded-xl bg-white text-[#0B3B36] text-sm font-bold px-6 h-10 inline-flex items-center shadow-sm">سجّل الآن</a>
+            </div>
+          </div>
+          <div className="relative rounded-3xl overflow-hidden bg-[#7FC8A9] min-h-[240px]">
+            <img src={A10} alt="" className="absolute inset-0 w-full h-full object-cover mix-blend-multiply opacity-60" />
+            <div className="relative p-8 flex flex-col items-start gap-3">
+              <span className="text-[64px] leading-none font-extrabold text-white">25%</span>
+              <p className="text-white/95 text-[15px] font-medium">سجّل و شارك و استفيد من خصومات<br />الدورات التدريبية</p>
+              <a href="/courses" className="mt-2 rounded-xl bg-white text-[#0B3B36] text-sm font-bold px-6 h-10 inline-flex items-center">سجّل الآن</a>
             </div>
           </div>
         </section>
@@ -112,8 +112,8 @@ export default function Home() {
                   <h3 className="font-bold text-[17px] text-[#0B3B36]">{c.title}</h3>
                   <p className="mt-2 text-[13px] leading-6 text-neutral-500 min-h-[48px]">{c.desc}</p>
                   <div className="mt-4 flex items-center justify-between text-[12px] text-neutral-400">
-                    <span className="inline-flex items-center gap-1"><Icon name="clock" className="w-3.5 h-3.5" /><span dir="ltr">{c.time}</span></span>
                     <span className="inline-flex items-center gap-1"><Icon name="checkCircle" className="w-3.5 h-3.5" /><span dir="ltr">{c.credits}</span></span>
+                    <span className="inline-flex items-center gap-1"><Icon name="clock" className="w-3.5 h-3.5" /><span dir="ltr">{c.time}</span></span>
                   </div>
                   {c.progress ? (
                     <div className="mt-4">
@@ -183,12 +183,6 @@ export default function Home() {
 
         {/* Why us */}
         <section className="mx-auto max-w-[1320px] px-4 lg:px-8 pb-20 grid lg:grid-cols-2 gap-12 items-center">
-          <div className="grid grid-cols-2 gap-4">
-            <img src={A2} alt="" className="rounded-3xl object-cover w-full aspect-square" />
-            <img src={A3} alt="" className="rounded-3xl object-cover w-full aspect-square" />
-            <div className="rounded-3xl bg-[#7FC8A9] p-6 flex flex-col justify-center"><span className="text-[34px] font-extrabold text-white" dir="ltr">15+</span><span className="text-white/90 text-[13px] mt-1">سنة من التميز المهني</span></div>
-            <div className="rounded-3xl bg-[#0B3B36] p-6 flex flex-col justify-center"><span className="text-[34px] font-extrabold text-white">100%</span><span className="text-white/80 text-[13px] mt-1">معدل رضا العملاء</span></div>
-          </div>
           <div>
             <h2 className="text-[38px] lg:text-[44px] leading-[1.2] font-extrabold text-[#0B3B36]">لماذا تختار<br /><span className="text-[#7FC8A9]">مجموعة سند؟</span></h2>
             <p className="mt-4 text-[15px] leading-8 text-neutral-600">نحن نمزج بين التميز السريري والابتكار التعليمي لنصنع نظام دعم يتكيف مع رحلتك الفريدة.</p>
@@ -204,6 +198,15 @@ export default function Home() {
               ))}
             </ul>
           </div>
+          <div className="relative mt-8 lg:mt-0">
+            <div className="absolute -top-7 left-2 z-10 rounded-2xl bg-[#0B3B36] px-6 py-4 shadow-xl"><span className="block text-[26px] font-extrabold text-white">100%</span><span className="block text-white/80 text-[12px] mt-0.5">معدل رضا العملاء</span></div>
+            <div className="grid grid-cols-2 gap-4">
+              <img src={A3} alt="" className="rounded-3xl object-cover w-full aspect-square" />
+              <img src={A2} alt="" className="rounded-3xl object-cover w-full aspect-square" />
+              <div className="rounded-3xl bg-[#0B3B36] p-6 flex flex-col justify-center"><span className="text-[34px] font-extrabold text-white">100%</span><span className="text-white/80 text-[13px] mt-1">التميز المهني</span></div>
+              <div className="rounded-3xl bg-[#2F8F7E] p-6 flex flex-col justify-center"><span className="text-[34px] font-extrabold text-white" dir="ltr">15+</span><span className="text-white/90 text-[13px] mt-1">سنة من التميز المهني</span></div>
+            </div>
+          </div>
         </section>
 
         {/* Process */}
@@ -214,7 +217,7 @@ export default function Home() {
             <div className="hidden md:block absolute top-8 inset-x-24 h-px bg-neutral-200" />
             {STEPS.map((s) => (
               <div key={s.n} className="relative text-center">
-                <span className={`relative z-10 mx-auto w-16 h-16 rounded-full inline-flex items-center justify-center text-[22px] font-extrabold border-2 bg-white ${s.green ? "border-[#7FC8A9] text-[#7FC8A9]" : "border-[#0B3B36] text-[#0B3B36]"}`}>{s.n}</span>
+                <span className={`relative z-10 mx-auto w-16 h-16 rounded-full inline-flex items-center justify-center text-[22px] font-extrabold border-2 ${s.style}`}>{s.n}</span>
                 <h3 className="mt-5 font-bold text-[18px] text-[#0B3B36]">{s.title}</h3>
                 <p className="mt-2 text-[13px] leading-6 text-neutral-500 max-w-[280px] mx-auto">{s.desc}</p>
               </div>
@@ -225,14 +228,17 @@ export default function Home() {
         {/* CTA */}
         <section className="mx-auto max-w-[1320px] px-4 lg:px-8 pb-24">
           <div className="rounded-3xl bg-[#0B3B36] p-10 lg:p-16 relative overflow-hidden">
-            <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#7FC8A9]/10" />
-            <div className="absolute -bottom-24 -right-16 w-72 h-72 rounded-full bg-[#7FC8A9]/10" />
-            <div className="relative text-left"><h2 className="text-[32px] lg:text-[40px] font-extrabold text-white">مستعد لتبدأ رحلتك معنا؟</h2>
-            <p className="mt-4 text-white/70 text-[15px] leading-7 max-w-xl">انضم إلى آلاف الأفراد والعائلات الذين وجدوا الدعم الذي يحتاجونه للنمو والازدهار.</p>
-            <div className="mt-8 flex gap-3">
-              <a href="/contact" className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center hover:brightness-110 transition">احصل على دليلك المجاني</a>
-              <a href="/contact" className="rounded-xl border border-white/30 text-white font-semibold px-7 h-12 inline-flex items-center hover:bg-white/5 transition">تواصل مع المبيعات</a>
-            </div>
+            <div className="absolute -top-20 -right-20 w-64 h-64 rounded-full bg-[#7FC8A9]/10" />
+            <div className="absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-[#7FC8A9]/10" />
+            <div className="relative flex flex-wrap items-end justify-between gap-8">
+              <div>
+                <h2 className="text-[32px] lg:text-[40px] font-extrabold text-white">مستعد لتبدأ رحلتك معنا؟</h2>
+                <p className="mt-4 text-white/70 text-[15px] leading-7 max-w-xl">انضم إلى آلاف الأفراد والعائلات الذين وجدوا الدعم الذي يحتاجونه للنمو والازدهار.</p>
+              </div>
+              <div className="flex gap-3">
+                <a href="/contact" className="rounded-xl border border-white/30 text-white font-semibold px-7 h-12 inline-flex items-center hover:bg-white/5 transition">تواصل مع المبيعات</a>
+                <a href="/contact" className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] font-bold px-7 h-12 inline-flex items-center hover:brightness-110 transition">احصل على دليلك المجاني</a>
+              </div>
             </div>
           </div>
         </section>
