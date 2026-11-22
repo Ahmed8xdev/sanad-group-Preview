@@ -1,11 +1,12 @@
 import AdminShell from "@/components/AdminShell";
 import { Icon } from "@/components/Icon";
+import { A61, A63, A64, A66 } from "@/lib/assets";
 
 const USERS = [
-  { name: "محمود إبراهيم", id: "#44321", phone: "٠١٢٣٤٥٦٧٨٩٠", email: "m.ibrahim@sanad.eg", joined: "١٥ أكتوبر ٢٠٢٣", active: true },
-  { name: "سارة المنصوري", id: "#44322", phone: "٠١٥٥٩٩٨٨٤٤٠", email: "sara.m@sanad.eg", joined: "١٢ أكتوبر ٢٠٢٣", active: false },
-  { name: "ياسين جمال", id: "#44323", phone: "٠١٠٠٢٢٣٣٤٤٥", email: "yassin.g@sanad.eg", joined: "١٠ أكتوبر ٢٠٢٣", active: true },
-  { name: "ليلى أحمد", id: "#44324", phone: "٠١٥٥١١٢٢٣٣٤", email: "layla.a@sanad.eg", joined: "٠٨ أكتوبر ٢٠٢٣", active: true },
+  { name: "محمود إبراهيم", id: "#44321", img: A63, phone: "٠١٢٣٤٥٦٧٨٩٠", email: "m.ibrahim@sanad.eg", joined: "١٥ أكتوبر ٢٠٢٣", active: true },
+  { name: "سارة المنصوري", id: "#44322", img: A64, phone: "٠١٥٥٩٩٨٨٤٤٠", email: "sara.m@sanad.eg", joined: "١٢ أكتوبر ٢٠٢٣", active: false },
+  { name: "ياسين جمال", id: "#44323", img: A61, phone: "٠١٠٠٢٢٣٣٤٤٥", email: "yassin.g@sanad.eg", joined: "١٠ أكتوبر ٢٠٢٣", active: true },
+  { name: "ليلى أحمد", id: "#44324", img: A66, phone: "٠١٥٥١١٢٢٣٣٤", email: "layla.a@sanad.eg", joined: "٠٨ أكتوبر ٢٠٢٣", active: true },
 ];
 const STATS = [
   { icon: "user", label: "المستخدمون النشطون", value: "٩٧٤", tone: "text-[#7FC8A9]" },
@@ -26,7 +27,7 @@ export default function AdminUsers() {
           <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 rounded-tr-2xl text-right font-semibold">اسم المستخدم</th><th className="p-4 text-right font-semibold">رقم الهاتف</th><th className="p-4 text-right font-semibold">البريد الإلكتروني</th><th className="p-4 text-right font-semibold">تاريخ الانضمام</th><th className="p-4 text-right font-semibold">الحالة</th><th className="p-4 rounded-tl-2xl text-right font-semibold">الإجراءات</th></tr></thead>
           <tbody>{USERS.map((u) => (
             <tr key={u.id} className="border-t border-black/5">
-              <td className="p-4"><span className="flex items-center gap-3"><span className="w-10 h-10 rounded-full bg-[#D9EDDF] inline-flex items-center justify-center text-[#0B3B36]"><Icon name="user" className="w-5 h-5" /></span><span><b className="block text-[#0B3B36]">{u.name}</b><span className="text-[11px] text-neutral-400" dir="ltr">ID: {u.id}</span></span></span></td>
+              <td className="p-4"><span className="flex items-center gap-3"><img src={u.img} alt="" className="w-10 h-10 rounded-full object-cover" /><span><b className="block text-[#0B3B36]">{u.name}</b><span className="text-[11px] text-neutral-400" dir="ltr">ID: {u.id}</span></span></span></td>
               <td className="p-4 text-neutral-600">{u.phone}</td>
               <td className="p-4 text-neutral-600" dir="ltr">{u.email}</td>
               <td className="p-4 text-neutral-600">{u.joined}</td>

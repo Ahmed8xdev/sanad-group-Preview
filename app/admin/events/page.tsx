@@ -9,7 +9,7 @@ const KPIS = [
 ];
 const EVENTS = [
   { icon: "tag", title: "قافلة العيون الخيرية", desc: "كشف وتوفير نظارات طبية", loc: "مستشفى نور الحياة - القاهرة", date: "٢٥ أكتوبر ٢٠٢٣", time: "٠٩:٠٠ ص - ٠٤:٠٠ م", count: "١٤٥", pct: 72, status: "نشط الآن", tone: "bg-[#D9EDDF] text-[#0B3B36]", bar: "bg-[#7FC8A9]" },
-  { icon: "shieldCheck", title: "يوم صحة الطفل", desc: "تطعيمات وفحوصات دورية", loc: "مجمع عيادات الشفاء - طنطا", date: "٣٠ أكتوبر ٢٠٢٣", time: "١٠:٠٠ ص - ٠٢:٠٠ م", count: "٨٢", pct: 45, status: "قيد التحضير", tone: "bg-amber-50 text-amber-600", bar: "bg-[#0B3B36]" },
+  { icon: "shieldCheck", title: "يوم صحة الطفل", desc: "تطعيمات وفحوصات دورية", loc: "مجمع عيادات الشفاء - طنطا", date: "٣٠ أكتوبر ٢٠٢٣", time: "١٠:٠٠ ص - ٠٢:٠٠ م", count: "٨٦", pct: 45, status: "قيد التحضير", tone: "bg-amber-50 text-amber-600", bar: "bg-[#0B3B36]" },
   { icon: "heart", title: "حملة سلامة القلب", desc: "كشوفات رسم قلب وضغط", loc: "المستشفى التخصصي - المنصورة", date: "١٢ أكتوبر ٢٠٢٣", time: "٠٨:٠٠ ص - ٠٦:٠٠ م", count: "٢١٠", pct: 100, status: "مكتمل", tone: "bg-neutral-100 text-neutral-500", bar: "bg-neutral-400" },
 ];
 const SPECS = ["أسنان", "عيون", "أطفال", "باطنة", "جلدية"];
@@ -49,7 +49,7 @@ export default function AdminEvents() {
               <td className="p-4 text-neutral-600">{e.date}<span className="block text-[11.5px] text-neutral-400">{e.time}</span></td>
               <td className="p-4"><span className="flex items-center gap-2"><span className="w-20 h-1.5 rounded-full bg-black/5 overflow-hidden"><span className={`block h-full rounded-full ${e.bar}`} style={{ width: `${e.pct}%` }} /></span><b className="text-[#0B3B36]">{e.count}</b></span></td>
               <td className="p-4"><span className={`rounded-full text-[12px] font-bold px-3 py-1 ${e.tone}`}>{e.status}</span></td>
-              <td className="p-4"><span className="flex gap-3"><Icon name="edit" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /><Icon name="share" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /><Icon name="trash" className="w-4.5 h-4.5 text-red-400 cursor-pointer hover:text-red-600" /></span></td>
+              <td className="p-4"><span className="flex gap-3">{e.status === "مكتمل" ? <><Icon name="eye" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /><Icon name="chart" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /></> : <><Icon name="edit" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /><Icon name="share" className="w-4.5 h-4.5 text-neutral-400 cursor-pointer hover:text-[#0B3B36]" /></>}<Icon name="trash" className="w-4.5 h-4.5 text-red-400 cursor-pointer hover:text-red-600" /></span></td>
             </tr>))}</tbody></table></div>
         <div className="p-4 flex items-center justify-between border-t border-black/5">
           <div className="flex gap-2 items-center">

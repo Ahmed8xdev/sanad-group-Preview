@@ -1,15 +1,16 @@
 import UserShell from "@/components/UserShell";
 import { Icon } from "@/components/Icon";
+import { A68, A69 } from "@/lib/assets";
 import Link from "next/link";
 
 const KPIS = [
-  { icon: "grad", label: "الدورات النشطة", value: "٤", sub: "+٢ دورة جديدة هذا الشهر" },
+  { icon: "grad", label: "الدورات النشطة", value: "٤", sub: "+٣ دورة جديدة هذا الشهر" },
   { icon: "bag", label: "إجمالي الطلبات", value: "١٢", sub: "من المتجر الطبي" },
-  { icon: "card", label: "حالة البطاقة", value: "نشطة", sub: "صالحة حتى ١٢/٢٠٢٥", green: true },
+  { icon: "card", label: "حالة البطاقة", value: "نشطة", sub: "صالحة حتى ٢٠٢٥/١٢", green: true },
 ];
 const ORDERS = [
-  { name: "سماعة طبية ديجيتال", id: "#88291", price: "٤٥٠ ج.م", status: "في الطريق", tone: "bg-blue-50 text-blue-600" },
-  { name: "كمامات طبية فاخرة", id: "#88102", price: "٨٥ ج.م", status: "تم التوصيل", tone: "bg-[#D9EDDF] text-[#0B3B36]" },
+  { name: "سماعة طبية ديجيتال", id: "#88291", price: "٤٥٠ ج.م", status: "في الطريق", tone: "bg-blue-50 text-blue-600", img: A68 },
+  { name: "كمامات طبية فاخرة", id: "#88102", price: "٨٥ ج.م", status: "تم التوصيل", tone: "bg-[#D9EDDF] text-[#0B3B36]", img: A69 },
 ];
 
 export default function AccountPage() {
@@ -37,7 +38,7 @@ export default function AccountPage() {
           <div className="mt-4 space-y-3">
             {ORDERS.map((o) => (
               <div key={o.id} className="rounded-2xl border border-black/5 bg-white shadow-sm p-4 flex items-center gap-3">
-                <span className="w-14 h-14 rounded-xl bg-[#0B3B36]/90 inline-flex items-center justify-center text-white"><Icon name="medkit" className="w-6 h-6" /></span>
+                <img src={o.img} alt="" className="w-14 h-14 rounded-xl object-cover" />
                 <div className="flex-1"><b className="block text-[#0B3B36] text-[14px]">{o.name}</b><span className="text-[12px] text-neutral-500">رقم الطلب: {o.id}</span></div>
                 <div className="text-left"><b className="block text-[#0B3B36] text-[14px]">{o.price}</b><span className={`rounded-full text-[11px] font-bold px-2.5 py-0.5 ${o.tone}`}>{o.status}</span></div>
               </div>

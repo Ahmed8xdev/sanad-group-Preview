@@ -20,7 +20,7 @@ const TRX = [
 
 export default function OrgReports() {
   return (
-    <OrgShell active="/org/reports">
+    <OrgShell active="التقارير والإحصائيات">
       <div className="flex items-start justify-between gap-4">
         <div className="flex gap-2">
           <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير CSV</button>
@@ -53,10 +53,10 @@ export default function OrgReports() {
         <div className="rounded-2xl border border-black/5 bg-white shadow-sm p-6">
           <div className="flex items-center justify-between"><span className="rounded-lg border border-black/10 text-[12px] px-3 py-1.5 text-neutral-500">آخر ٧ أيام ▾</span><h3 className="font-extrabold text-[#0B3B36] text-[16px]">تحليل الإيرادات الأسبوعي</h3></div>
           <div className="mt-6 flex items-end justify-around gap-3 h-40">
-            {[40, 65, 55, 90, 70, 45, 60].map((h, i) => (
+            {[35, 50, 60, 75, 95, 65, 50].map((h, i) => (
               <div key={i} className="flex flex-col items-center gap-2 flex-1">
-                <div className={`w-full max-w-10 rounded-t-lg ${i === 3 ? "bg-[#0B3B36]" : "bg-[#D9EDDF]"}`} style={{ height: h * 1.4 }} />
-                <span className={`text-[11px] ${i === 3 ? "font-bold text-[#0B3B36]" : "text-neutral-400"}`}>{["الجمعة", "الخميس", "الأربعاء", "الثلاثاء", "الاثنين", "الأحد", "السبت"][i]}</span>
+                <div className={`w-full max-w-10 rounded-t-lg ${i === 4 ? "bg-[#0B3B36]" : "bg-[#D9EDDF]"}`} style={{ height: h * 1.4 }} />
+                <span className={`text-[11px] ${i === 4 ? "font-bold text-[#0B3B36]" : "text-neutral-400"}`}>{["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"][i]}</span>
               </div>
             ))}
           </div>

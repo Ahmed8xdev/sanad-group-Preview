@@ -1,6 +1,6 @@
 import OrgShell from "@/components/OrgShell";
 import { Icon } from "@/components/Icon";
-import { A28 } from "@/lib/assets";
+import { A27, A28, A29, A30 } from "@/lib/assets";
 
 const KPIS = [
   { icon: "calendar", label: "الفعاليات القادمة", value: "٨", sub: "↑ ٣ خلال هذا الشهر" },
@@ -13,17 +13,17 @@ const EVENTS = [
   { icon: "smile", name: "مبادرة عيون أطفالنا", date: "٠٥ إبريل ٢٠٢٤", loc: "القاهرة", count: "٥٦", status: "قادم", tone: "bg-neutral-100 text-neutral-500" },
 ];
 const PATIENTS = [
-  { name: "محمد علي حسن", case_: "الحالة: كشف عيون - متابعة", status: "تم الفحص", tone: "bg-[#D9EDDF] text-[#0B3B36]" },
-  { name: "سارة أحمد محمود", case_: "الحالة: باطنة - طوارئ", status: "في الانتظار", tone: "bg-amber-50 text-amber-600" },
+  { name: "محمد علي حسن", case_: "الحالة: كشف عيون - متابعة", status: "تم الفحص", tone: "bg-[#D9EDDF] text-[#0B3B36]", img: A29 },
+  { name: "سارة أحمد محمود", case_: "الحالة: باطنة - طوارئ", status: "في الانتظار", tone: "bg-amber-50 text-amber-600", img: A30 },
 ];
 const VOLUNTEERS = [
-  { name: "د. ليلى إبراهيم", role: "تخصص: طب أطفال", since: "منذ ساعتين" },
-  { name: "عمر خالد", role: "الدور: تنظيم ولوجستيات", since: "متواجد", img: true },
+  { name: "د. ليلى إبراهيم", role: "تخصص: طب أطفال", since: "منذ ساعتين", img: A27 },
+  { name: "عمر خالد", role: "الدور: تنظيم ولوجستيات", since: "متواجد", img: A28 },
 ];
 
 export default function OrgEvents() {
   return (
-    <OrgShell active="/org/events">
+    <OrgShell active="إدارة فعاليات يوم الخير">
       <div className="flex items-start justify-between gap-4">
         <button className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة فعالية جديدة</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة فعاليات يوم الخير</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إدارة وتنظيم القوافل الطبية والمبادرات الخيرية</p></div>
@@ -64,7 +64,7 @@ export default function OrgEvents() {
           <div className="mt-4 space-y-3">
             {PATIENTS.map((p) => (
               <div key={p.name} className="rounded-2xl border border-black/5 bg-white shadow-sm p-4 flex items-center gap-3">
-                <span className="w-11 h-11 rounded-full bg-[#D9EDDF] inline-flex items-center justify-center text-[#0B3B36]"><Icon name="user" className="w-5 h-5" /></span>
+                <img src={p.img} alt="" className="w-11 h-11 rounded-full object-cover" />
                 <div className="flex-1"><b className="block text-[#0B3B36] text-[14px]">{p.name}</b><span className="text-[12px] text-neutral-500">{p.case_}</span></div>
                 <span className={`rounded-full text-[11.5px] font-bold px-3 py-1 ${p.tone}`}>{p.status}</span>
               </div>
@@ -79,7 +79,7 @@ export default function OrgEvents() {
           <div className="mt-4 space-y-3">
             {VOLUNTEERS.map((v) => (
               <div key={v.name} className="rounded-2xl border border-black/5 bg-white shadow-sm p-4 flex items-center gap-3">
-                {v.img ? <img src={A28} alt="" className="w-11 h-11 rounded-full object-cover" /> : <span className="w-11 h-11 rounded-full bg-[#0B3B36] inline-flex items-center justify-center text-white"><Icon name="user" className="w-5 h-5" /></span>}
+                <img src={v.img} alt="" className="w-11 h-11 rounded-full object-cover" />
                 <div className="flex-1"><b className="block text-[#0B3B36] text-[14px]">{v.name}</b><span className="text-[12px] text-neutral-500">{v.role}</span></div>
                 <span className="text-[12px] text-neutral-400">{v.since}</span>
               </div>

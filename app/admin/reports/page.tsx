@@ -5,7 +5,7 @@ const KPIS = [
   { icon: "bag", label: "متوسط قيمة الطلب", value: "١,٤٥٠ ج.م", delta: "+٨.٤٪", up: true },
   { icon: "user", label: "المستخدمون النشطون كليًا", value: "٢٤,٨٠٠", delta: "+١٢.٥٪", up: true },
   { icon: "share", label: "معدل التحويل", value: "٣.٨٪", delta: "-١.٢٪", up: false },
-  { icon: "badge", label: "معدل رضا العملاء", value: "٤.٩/٥", delta: "+٢.٤٪", up: true },
+  { icon: "badge", label: "معدل رضا العملاء", value: "٤.٩/٥", delta: "+٤.٢٪", up: true },
 ];
 const CITIES = [
   { n: "القاهرة", v: "١٢.٥ك", h: 150 },
@@ -24,12 +24,12 @@ export default function AdminReports() {
   return (
     <AdminShell active="/admin/reports">
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <span className="w-10 h-10 rounded-xl border border-black/10 inline-flex items-center justify-center text-neutral-500"><Icon name="bell" className="w-5 h-5" /></span>
-          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير PDF</button>
-          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير Excel</button>
-        </div>
         <div className="relative"><input className="h-10 w-72 rounded-xl bg-[#F5FAF7] px-4 pr-10 text-sm outline-none" placeholder="بحث في البيانات التحليلية..." /><Icon name="search" className="w-4.5 h-4.5 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2" /></div>
+        <div className="flex items-center gap-3">
+          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="file" className="w-4 h-4" />تصدير PDF</button>
+          <button className="rounded-xl bg-[#0B3B36] text-white text-[13px] font-bold px-4 h-10 inline-flex items-center gap-1.5"><Icon name="file" className="w-4 h-4" />تصدير Excel</button>
+          <span className="w-10 h-10 inline-flex items-center justify-center text-neutral-500"><Icon name="bell" className="w-5 h-5" /></span>
+        </div>
       </div>
       <h1 className="mt-8 text-[28px] font-extrabold text-[#0B3B36]">التقارير والتحليلات المتقدمة</h1>
       <p className="mt-1 text-neutral-500 text-[14px]">تحليل البيانات وتوجهات السوق لشهر أكتوبر ٢٠٢٣</p>
@@ -37,7 +37,7 @@ export default function AdminReports() {
       <div className="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
         {KPIS.map((k) => (
           <div key={k.label} className="rounded-2xl border border-black/5 bg-white shadow-sm p-5">
-            <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name={k.icon} className="w-5.5 h-5.5" /></span><span className={`text-[12px] font-bold ${k.up ? "text-[#7FC8A9]" : "text-red-500"}`} dir="ltr">{k.delta}</span></div>
+            <div className="flex items-center justify-between"><span className="w-11 h-11 rounded-xl bg-[#D9EDDF] text-[#0B3B36] inline-flex items-center justify-center"><Icon name={k.icon} className="w-5.5 h-5.5" /></span><span className={`text-[12px] font-bold rounded-full px-2.5 py-1 ${k.up ? "bg-[#E7F6EE] text-[#3D9B6E]" : "bg-[#FDECEC] text-red-500"}`} dir="ltr">{k.delta}</span></div>
             <p className="mt-3 text-[13px] text-neutral-500">{k.label}</p>
             <p className="mt-1 text-[24px] font-extrabold text-[#0B3B36]">{k.value}</p>
           </div>

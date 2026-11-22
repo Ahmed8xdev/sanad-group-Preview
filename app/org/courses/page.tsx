@@ -16,7 +16,7 @@ const ROWS = [
 
 export default function OrgCourses() {
   return (
-    <OrgShell active="/org/courses">
+    <OrgShell active="إدارة الكورسات">
       <div className="flex items-start justify-between gap-4">
         <button className="rounded-xl bg-[#7FC8A9] text-[#0B3B36] text-[13.5px] font-extrabold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة كورس جديد</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة الكورسات التعليمية</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إضافة وتعديل ومراقبة أداء الدورات التدريبية المتاحة.</p></div>

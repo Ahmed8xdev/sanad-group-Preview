@@ -1,11 +1,12 @@
 import OrgShell from "@/components/OrgShell";
 import { Icon } from "@/components/Icon";
+import { A68, A69, A71, A72 } from "@/lib/assets";
 
 const ROWS = [
-  { name: "سماعة طبية ديجيتال", id: "SN-88291", cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٤٥٠ ج.م", stock: "متوفر (٢٤)", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
-  { name: "طقم أدوات فحص الأسنان", id: "SN-44120", cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "١,٢٠٠ ج.م", stock: "منخفض (١٥)", dot: "bg-[#F5B301]", seller: "ميديكال إيجيبت" },
-  { name: "كمامات طبية فاخرة", id: "SN-88102", cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "٨٥ ج.م", stock: "متوفر (١٥٠+)", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
-  { name: "أنابيب اختبار مخبرات", id: "SN-33004", cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٣٢٠ ج.م", stock: "نفذ (٠)", dot: "bg-red-500", seller: "ميديكال إيجيبت" },
+  { name: "سماعة طبية ديجيتال", id: "SN-88291", img: A68, cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", price: "٤٥٠ ج.م", stock: "متوفر (٢٤)", dot: "bg-[#7FC8A9]", seller: "شركة النيل" },
+  { name: "طقم أدوات فحص الأسنان", id: "SN-44120", img: A71, cat: "طب الأسنان", catTone: "bg-purple-50 text-purple-600", price: "١,٢٠٠ ج.م", stock: "منخفض (٥)", dot: "bg-[#F5B301]", seller: "ميديكال إيجيبت" },
+  { name: "كمامات طبية فاخرة", id: "SN-88102", img: A69, cat: "مستهلكات", catTone: "bg-[#D9EDDF] text-[#0B3B36]", price: "٨٥ ج.م", stock: "متوفر (١٥٠+)", dot: "bg-[#7FC8A9]", seller: "سند جروب" },
+  { name: "أنابيب اختبار مخبرات", id: "SN-33004", img: A72, cat: "مخبرات", catTone: "bg-amber-50 text-amber-600", price: "٣٢٠ ج.م", stock: "نفذ (٠)", dot: "bg-red-500", seller: "ميديكال إيجيبت" },
 ];
 const KPIS = [
   { icon: "box", label: "إجمالي المنتجات", value: "١٤٨" },
@@ -16,7 +17,7 @@ const KPIS = [
 
 export default function OrgStore() {
   return (
-    <OrgShell active="/org/store">
+    <OrgShell active="إدارة المتجر">
       <div className="flex items-start justify-between gap-4">
         <button className="rounded-xl bg-[#0B3B36] text-white text-[13.5px] font-bold px-5 h-11 inline-flex items-center gap-2"><Icon name="plus" className="w-4.5 h-4.5" />إضافة منتج جديد</button>
         <div className="text-right"><h1 className="text-[26px] font-extrabold text-[#0B3B36]">إدارة المتجر والمنتجات</h1><p className="mt-1 text-neutral-500 text-[13.5px]">إدارة كافة المنتجات الطبية والمستلزمات في سوق سند</p></div>
@@ -32,7 +33,7 @@ export default function OrgStore() {
           <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 text-right font-semibold">صورة المنتج</th><th className="p-4 text-right font-semibold">اسم المنتج</th><th className="p-4 text-right font-semibold">التصنيف</th><th className="p-4 text-right font-semibold">السعر</th><th className="p-4 text-right font-semibold">المخزون</th><th className="p-4 text-right font-semibold">البائع</th><th className="p-4 text-right font-semibold">الإجراءات</th></tr></thead>
           <tbody>{ROWS.map((r) => (
             <tr key={r.id} className="border-t border-black/5">
-              <td className="p-4"><span className="w-12 h-12 rounded-xl bg-[#0B3B36]/90 inline-flex items-center justify-center text-white"><Icon name="medkit" className="w-5.5 h-5.5" /></span></td>
+              <td className="p-4"><img src={r.img} alt="" className="w-12 h-12 rounded-xl object-cover" /></td>
               <td className="p-4"><b className="block text-[#0B3B36]">{r.name}</b><span className="text-[11px] text-neutral-400" dir="ltr">ID: {r.id}</span></td>
               <td className="p-4"><span className={`rounded-full text-[12px] font-bold px-3 py-1 ${r.catTone}`}>{r.cat}</span></td>
               <td className="p-4 font-bold text-[#0B3B36]">{r.price}</td>

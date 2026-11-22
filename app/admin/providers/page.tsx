@@ -3,8 +3,8 @@ import { Icon } from "@/components/Icon";
 
 const PROVIDERS = [
   { init: "م.ش", name: "مؤسسة ميديكال شوب", joined: "٢٠٢٣/٠١/١٢", cat: "أجهزة طبية", catTone: "bg-blue-50 text-blue-600", products: "١٥٦ منتج", revenue: "٤٥,٨٠٠ ج.م", verified: true },
-  { init: "ن.ط", name: "شركة النخبة الطبية", joined: "٢٠٢٣/٠٨/٠١", cat: "مستلزمات عامة", catTone: "bg-purple-50 text-purple-600", products: "٤٢ منتج", revenue: "١٢,٤٠٠ ج.م", verified: false },
-  { init: "د.س", name: "دلتا سكان للأشعة", joined: "٢٠٢٣/٠٥/٢٠", cat: "أجهزة الأشعة", catTone: "bg-blue-50 text-blue-600", products: "١٨ منتج", revenue: "٨٩,٠٠٠ ج.م", verified: true },
+  { init: "ن.ط", name: "شركة النخبة الطبية", joined: "٢٠٢٣/٠٨/٠٨", cat: "مستلزمات عامة", catTone: "bg-purple-50 text-purple-600", products: "٤٢ منتج", revenue: "١٢,٤٠٠ ج.م", verified: false },
+  { init: "د.س", name: "دلتا سكان للأشعة", joined: "٢٠٢٣/١٠/٠٥", cat: "أجهزة الأشعة", catTone: "bg-blue-50 text-blue-600", products: "١٨ منتج", revenue: "٨٩,٠٠٠ ج.م", verified: true },
   { init: "ف.م", name: "فارما لينك", joined: "٢٠٢٣/٠١/١٠", cat: "أدوية", catTone: "bg-[#D9EDDF] text-[#0B3B36]", products: "+٥٠٠ منتج", revenue: "١٢٠,٥٠٠ ج.م", verified: true },
 ];
 const STATS = [
@@ -22,7 +22,7 @@ export default function AdminProviders() {
       </div>
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
         <div className="flex gap-2">
-          <button className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />تصفية (٥)</button>
+          <button className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="filter" className="w-4 h-4" />تصفية</button>
           <button className="h-10 px-4 rounded-xl border border-black/10 text-[13px] font-bold text-[#0B3B36] inline-flex items-center gap-1.5"><Icon name="download" className="w-4 h-4" />تصدير</button>
         </div>
         <div className="flex gap-5 text-[13.5px] font-semibold border-b border-black/5">
@@ -33,10 +33,10 @@ export default function AdminProviders() {
       </div>
       <div className="mt-4 rounded-2xl border border-black/5 bg-white shadow-sm overflow-hidden">
         <div className="overflow-x-auto"><table className="w-full text-[13.5px] min-w-[900px]">
-          <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 text-right font-semibold">اسم المورد</th><th className="p-4 text-right font-semibold">التخصص / الفئة</th><th className="p-4 text-right font-semibold">إجمالي المنتجات</th><th className="p-4 text-right font-semibold">إجمالي العوائد</th><th className="p-4 text-right font-semibold">حالة التوثيق</th><th className="p-4 text-right font-semibold">الإجراءات</th></tr></thead>
+          <thead><tr className="bg-[#F5FAF7] text-neutral-500"><th className="p-4 text-right font-semibold">اسم المورد</th><th className="p-4 text-right font-semibold">التخصص / الفئة</th><th className="p-4 text-right font-semibold">إجمالي المنتجات</th><th className="p-4 text-right font-semibold">إجمالي المبيعات</th><th className="p-4 text-right font-semibold">حالة التوثيق</th><th className="p-4 text-right font-semibold">الإجراءات</th></tr></thead>
           <tbody>{PROVIDERS.map((p) => (
             <tr key={p.name} className="border-t border-black/5">
-              <td className="p-4"><span className="flex items-center gap-3"><span className="w-10 h-10 rounded-full bg-[#D9EDDF] inline-flex items-center justify-center font-bold text-[#0B3B36] text-[13px]">{p.init}</span><span><b className="block text-[#0B3B36]">{p.name}</b><span className="text-[11px] text-neutral-400">تاريخ الانضمام: {p.joined}</span></span></span></td>
+              <td className="p-4"><span className="flex items-center gap-3"><span className="w-10 h-10 rounded-xl bg-[#D9EDDF] inline-flex items-center justify-center font-bold text-[#0B3B36] text-[13px]">{p.init}</span><span><b className="block text-[#0B3B36]">{p.name}</b><span className="text-[11px] text-neutral-400">تاريخ الانضمام: {p.joined}</span></span></span></td>
               <td className="p-4"><span className={`rounded-full text-[12px] font-bold px-3 py-1 ${p.catTone}`}>{p.cat}</span></td>
               <td className="p-4 font-bold text-[#0B3B36]">{p.products}</td>
               <td className="p-4 font-bold text-[#0B3B36]">{p.revenue}</td>

@@ -8,7 +8,7 @@ const KPIS = [
 ];
 export default function OrgHome() {
   return (
-    <OrgShell active="/org">
+    <OrgShell active="الرئيسية">
       <h1 className="text-[26px] font-extrabold text-[#0B3B36]">الرئيسية</h1>
       <p className="mt-1 text-neutral-500 text-[13.5px]">نظرة عامة على نشاط المؤسسة في منصة سند.</p>
       <div className="mt-6 grid sm:grid-cols-3 gap-5">
