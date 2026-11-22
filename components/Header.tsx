@@ -33,6 +33,7 @@ export default function Header() {
   ]);
   const [nOpen, setNOpen] = useState(false);
   const [sOpen, setSOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const unread = notes.filter((n) => !n.read).length;
   useEffect(() => {
     const sync = () => setCount(cartCount(getCart()));
@@ -40,7 +41,7 @@ export default function Header() {
     window.addEventListener("snad-cart", sync);
     return () => window.removeEventListener("snad-cart", sync);
   }, []);
-  useEffect(() => { setOpen(false); setNOpen(false); setSOpen(false); }, [pathname]);
+  useEffect(() => { setOpen(false); setNOpen(false); setSOpen(false); setMoreOpen(false); }, [pathname]);
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
@@ -61,6 +62,16 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
+        <div className="relative xl:hidden">
+            <button onClick={() => setMoreOpen((o) => !o)} aria-expanded={moreOpen} className="inline-flex items-center gap-1 hover:text-[#0B3B36]">المزيد <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6"/></svg></button>
+            {moreOpen && (
+              <div className="absolute right-0 top-9 w-44 rounded-2xl border border-black/5 bg-white shadow-lg p-1.5 z-50">
+                {NAV.filter((n) => (n as any).xl).map((n) => (
+                  <Link key={n.label} href={n.href} className="block rounded-xl px-3 py-2.5 text-[14px] font-semibold text-neutral-700 hover:bg-[#F5FAF7] hover:text-[#0B3B36]">{n.label}</Link>
+                ))}
+              </div>
+            )}
+          </div>
         </nav>
         <div className="flex-1" />
         <HeaderSearch className="hidden 2xl:block w-[260px] shrink-0" />

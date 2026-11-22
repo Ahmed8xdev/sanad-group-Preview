@@ -23,12 +23,9 @@ export function PageSkeleton() {
   );
 }
 
-/** Shows a skeleton while the page's (local demo) data initialises, then the real content. */
-export function ContentGate({ children, ms = 450 }: { children: React.ReactNode; ms?: number }) {
+/** Renders a skeleton in the server HTML and until the client has hydrated, then the interactive page. No artificial delay. */
+export function ContentGate({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
-  useEffect(() => {
-    const t = setTimeout(() => setReady(true), ms);
-    return () => clearTimeout(t);
-  }, [ms]);
+  useEffect(() => { setReady(true); }, []);
   return ready ? <>{children}</> : <PageSkeleton />;
 }
