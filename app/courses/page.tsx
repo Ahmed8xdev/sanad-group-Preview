@@ -74,11 +74,11 @@ export default function CoursesPage() {
         <section id="catalog" className="mx-auto max-w-[1320px] px-4 lg:px-8 pt-20 pb-8">
           <h2 className="text-[32px] font-extrabold text-[#0B3B36]">استكشف البرامج التدريبية</h2>
           <p className="mt-2 text-neutral-500 text-[15px]">اختر من بين مئات الدورات المتخصصة لتطوير مهاراتك</p>
-          <div className="mt-6 inline-flex rounded-2xl bg-[#F8F6F2] p-1.5 gap-1">
+          <div className="mt-6 max-w-full overflow-x-auto pb-1"><div className="inline-flex rounded-2xl bg-[#F8F6F2] p-1.5 gap-1">
             {TABS.map((t, i) => (
-              <button key={t} className={`rounded-xl px-6 h-10 text-sm font-semibold transition ${i === 0 ? "bg-[#0B3B36] text-white" : "text-neutral-600 hover:text-[#0B3B36]"}`}>{t}</button>
+              <button key={t} className={`shrink-0 rounded-xl px-6 h-10 text-sm font-semibold transition ${i === 0 ? "bg-[#0B3B36] text-white" : "text-neutral-600 hover:text-[#0B3B36]"}`}>{t}</button>
             ))}
-          </div>
+          </div></div>
           <div className="mt-8 grid md:grid-cols-3 gap-6">
             {COURSES.map((c) => (
               <article key={c.title} className="rounded-3xl border border-black/5 overflow-hidden bg-white shadow-sm hover:shadow-md transition">
