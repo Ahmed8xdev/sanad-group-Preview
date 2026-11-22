@@ -27,6 +27,7 @@ export function Icon({ name, className = "w-5 h-5" }: { name: string; className?
     chart: <><path d="M12 20V10M18 20V4M6 20v-4"/></>,
     calendar: <><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></>,
     calcheck: <><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M9 16l2 2 4-4"/></>,
+    x: <><path d="M18 6L6 18M6 6l12 12"/></>,
     bookmed: <><rect x="3" y="2" width="18" height="20" rx="2"/><path d="M12 7v6M9 10h6"/></>,
     logout: <><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></>,
     edit: <><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.12 2.12 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></>,
